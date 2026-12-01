@@ -660,7 +660,8 @@ class Mfw_Feature_Pause {
 			wc_add_notice( $ok_msg, 'success' );
 		}
 
-		wp_safe_redirect( wp_validate_redirect( (string) wp_get_raw_referer(), wc_get_page_permalink( 'myaccount' ) ) );
+		$referer = (string) wp_get_raw_referer();
+		wp_safe_redirect( $referer ? wp_validate_redirect( $referer, wc_get_page_permalink( 'myaccount' ) ) : wc_get_page_permalink( 'myaccount' ) );
 		exit;
 	}
 
