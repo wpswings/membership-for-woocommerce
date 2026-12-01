@@ -460,6 +460,9 @@ Please visit the [**WP Swings Knowledgebase**](https://support.wpswings.com/word
 
 == Changelog ==
 
+= 3.2.0 - Unreleased =
+* New : Bulk extend / shift expiry dates — filter by plan/level, status and upcoming expiry (or pick on the Members list), preview, background batches, optional member email, full old → new log with batch undo (Purchase & Role modes).
+
 = 3.1.4 - Released on 20 Nov 2026 =
 * Fix : Fixed a payment bypass vulnerability that let an unauthenticated visitor obtain a membership for free by tampering with the checkout request; plan price, title and status are now always read from the stored plan record. Reported by Alessandro Greco (Aleff) and Giovanbattista Ianni of the University of Calabria.
 * Fix : Fixed a PHP object injection vulnerability reachable through membership plan settings. Reported by sungbyeongchan.
