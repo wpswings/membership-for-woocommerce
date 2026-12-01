@@ -158,7 +158,7 @@ class Mfw_Pricing_Table_Elementor_Widget extends \Elementor\Widget_Base {
 	 */
 	protected function render() {
 		$s = $this->get_settings_for_display();
-		echo Mfw_Feature_Pricing_Table::render( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the template.
+		$html = Mfw_Feature_Pricing_Table::render(
 			array(
 				'plans'        => isset( $s['plans'] ) ? (array) $s['plans'] : array(),
 				'layout'       => isset( $s['layout'] ) ? $s['layout'] : 'cards',
@@ -168,5 +168,6 @@ class Mfw_Pricing_Table_Elementor_Widget extends \Elementor\Widget_Base {
 				'features'     => isset( $s['features'] ) ? (array) $s['features'] : array(),
 			)
 		);
+		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every value is escaped in views/table.php.
 	}
 }
