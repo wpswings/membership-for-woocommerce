@@ -460,6 +460,9 @@ Please visit the [**WP Swings Knowledgebase**](https://support.wpswings.com/word
 
 == Changelog ==
 
+= 3.2.0 - Unreleased =
+* New : Magic-link (passwordless) login — "Email me a login link" on the Membership Login form and My Account login plus [wps_membership_magic_login]; single-use, hashed, expiring tokens, rate limited, no account enumeration, reCAPTCHA support.
+
 = 3.1.4 - Released on 20 Nov 2026 =
 * Fix : Fixed a payment bypass vulnerability that let an unauthenticated visitor obtain a membership for free by tampering with the checkout request; plan price, title and status are now always read from the stored plan record. Reported by Alessandro Greco (Aleff) and Giovanbattista Ianni of the University of Calabria.
 * Fix : Fixed a PHP object injection vulnerability reachable through membership plan settings. Reported by sungbyeongchan.
