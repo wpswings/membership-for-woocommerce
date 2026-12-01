@@ -244,6 +244,10 @@ if ( true === $wps_membership_plugin_activation['status'] ) {
 	wps_msfw_run_membership_for_woocommerce();
 	add_action( 'admin_enqueue_scripts', 'mfw_admin_enqueue_styles' );
 
+	// Feature modules (pause, badges, win-back, ...). Each lives in includes/features/<slug>/.
+	require_once plugin_dir_path( __FILE__ ) . 'includes/features/class-mfw-feature-core.php';
+	Mfw_Feature_Core::init();
+
 	/**
 	 * Schedule hook for member expiry.
 	 *
