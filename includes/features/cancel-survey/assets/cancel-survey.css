@@ -1,0 +1,12 @@
+.mfw-cs-overlay { position: fixed; inset: 0; z-index: 99999; background: rgba(0, 0, 0, .55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.mfw-cs-overlay[hidden] { display: none; }
+.mfw-cs-modal { position: relative; background: #fff; color: #1d2327; border-radius: 8px; width: 100%; max-width: 480px; max-height: 90vh; overflow: auto; padding: 24px; box-shadow: 0 10px 40px rgba(0, 0, 0, .25); }
+.mfw-cs-modal h3 { margin-top: 0; }
+.mfw-cs-close { position: absolute; top: 8px; right: 10px; background: none; border: 0; font-size: 24px; line-height: 1; cursor: pointer; color: inherit; }
+.mfw-cs-modal fieldset { border: 0; margin: 0 0 12px; padding: 0; }
+.mfw-cs-reason { display: flex; gap: 8px; align-items: center; padding: 6px 0; cursor: pointer; }
+.mfw-cs-other { width: 100%; margin-bottom: 8px; }
+.mfw-cs-error { color: #b32d2e; min-height: 1em; margin: 0 0 8px; }
+.mfw-cs-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.mfw-cs-role ul, .mfw-cancel-role ul { list-style: none; margin: 0; padding: 0; }
+.mfw-cancel-role li { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; }
