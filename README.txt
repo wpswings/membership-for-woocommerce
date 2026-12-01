@@ -460,6 +460,9 @@ Please visit the [**WP Swings Knowledgebase**](https://support.wpswings.com/word
 
 == Changelog ==
 
+= 3.2.0 - Unreleased =
+* New : Member early access / pre-sale — per-product public launch date and eligible plans/levels; non-members see "Coming soon" + join CTA and cannot add to cart (classic, AJAX, Store API / block checkout); optional hide-until-launch, countdown and member email (Purchase & Role modes).
+
 = 3.1.4 - Released on 20 Nov 2026 =
 * Fix : Fixed a payment bypass vulnerability that let an unauthenticated visitor obtain a membership for free by tampering with the checkout request; plan price, title and status are now always read from the stored plan record. Reported by Alessandro Greco (Aleff) and Giovanbattista Ianni of the University of Calabria.
 * Fix : Fixed a PHP object injection vulnerability reachable through membership plan settings. Reported by sungbyeongchan.
