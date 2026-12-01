@@ -460,6 +460,9 @@ Please visit the [**WP Swings Knowledgebase**](https://support.wpswings.com/word
 
 == Changelog ==
 
+= 3.2.0 - Unreleased =
+* New : "Membership Content" block — show/hide inner blocks for members, selected plans/levels, non-members, logged-out or expired members with a fallback (message, login link, pricing table); optional "Membership Visibility" panel on all core blocks and on Elementor elements. Checked on the server, so content never leaks into page source, REST or feeds.
+
 = 3.1.4 - Released on 20 Nov 2026 =
 * Fix : Fixed a payment bypass vulnerability that let an unauthenticated visitor obtain a membership for free by tampering with the checkout request; plan price, title and status are now always read from the stored plan record. Reported by Alessandro Greco (Aleff) and Giovanbattista Ianni of the University of Calabria.
 * Fix : Fixed a PHP object injection vulnerability reachable through membership plan settings. Reported by sungbyeongchan.
