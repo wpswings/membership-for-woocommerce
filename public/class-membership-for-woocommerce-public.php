@@ -2164,6 +2164,12 @@ class Membership_For_Woocommerce_Public {
 			return $rates;
 		}
 
+		// Purchase-based plan free-shipping benefit only. In role-based mode, leftover
+		// purchase-plan data on a user must not keep granting free shipping.
+		if ( class_exists( 'Mfw_Mode_Controller' ) && Mfw_Mode_Controller::is_role_mode() ) {
+			return $rates;
+		}
+
 		$all_methods                    = array();
 		$user                           = wp_get_current_user();
 		$is_allowed_membership_shipping = false;
@@ -2905,6 +2911,12 @@ class Membership_For_Woocommerce_Public {
 	public function wps_membership_add_cart_discount( $cart ) {
 		// user is blocked.
 		if ( ! $this->global_class->wps_mfw_is_user_block() ) {
+			return;
+		}
+
+		// Purchase-based plan discount only. In role-based mode the role-based module applies
+		// the level discount to item prices; adding this fee too discounts the cart twice.
+		if ( class_exists( 'Mfw_Mode_Controller' ) && Mfw_Mode_Controller::is_role_mode() ) {
 			return;
 		}
 
