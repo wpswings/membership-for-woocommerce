@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<section class="mfw-pause-panel">
+<section class="mfw-pause-panel" id="mfw-pause">
 	<h3><?php esc_html_e( 'Pause membership', 'membership-for-woocommerce' ); ?></h3>
 	<p><?php esc_html_e( 'Need a break? Pause your membership instead of cancelling — your expiry date moves back by the paused days.', 'membership-for-woocommerce' ); ?></p>
 	<table class="shop_table shop_table_responsive mfw-pause-table">
