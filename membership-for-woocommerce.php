@@ -15,7 +15,7 @@
  * Plugin Name:       Membership For WooCommerce
  * Plugin URI:        https://wordpress.org/plugins/membership-for-woocommerce/
  * Description:       <code><strong>Membership For WooCommerce</strong></code> plugin helps you to create membership plans & offers members-only discounts, send membership emails. <a href="https://wpswings.com/woocommerce-plugins/?utm_source=wpswings-membership-shop&utm_medium=membership-org-backend&utm_campaign=shop-page">Elevate your e-commerce store by exploring more on <strong>WP Swings</strong></a>
- * Version:           3.1.3
+ * Version:           3.1.4
  * Author:            WP Swings
  * Author URI:        https://wpswings.com/?utm_source=wpswings-official&utm_medium=membership-org-backend&utm_campaign=official
  * Text Domain:       membership-for-woocommerce
@@ -85,7 +85,7 @@ if ( true === $wps_membership_plugin_activation['status'] ) {
 	 * @since 1.0.0
 	 */
 	function wps_msfw_define_membership_for_woocommerce_constants() {
-		membership_for_woocommerce_constants( 'MEMBERSHIP_FOR_WOOCOMMERCE_VERSION', '3.1.3' );
+		membership_for_woocommerce_constants( 'MEMBERSHIP_FOR_WOOCOMMERCE_VERSION', '3.1.4' );
 		membership_for_woocommerce_constants( 'MEMBERSHIP_FOR_WOOCOMMERCE_DIR_PATH', plugin_dir_path( __FILE__ ) );
 		membership_for_woocommerce_constants( 'MEMBERSHIP_FOR_WOOCOMMERCE_DIR_URL', plugin_dir_url( __FILE__ ) );
 		membership_for_woocommerce_constants( 'MEMBERSHIP_FOR_WOOCOMMERCE_SERVER_URL', 'https://wpswings.com/' );
@@ -403,6 +403,49 @@ if ( true === $wps_membership_plugin_activation['status'] ) {
 		}
 	}
 
+	if ( ! function_exists( 'wps_membership_safe_unserialize_array' ) ) {
+
+		/**
+		 * Safely decode a stored value that is expected to be an array of identifiers.
+		 *
+		 * Plan settings meta is untrusted: it can be written outside the plugin's own save
+		 * handler. Class instantiation is always disabled and anything that does not decode
+		 * to an array is discarded.
+		 *
+		 * @param mixed $value raw meta value, serialized string or array.
+		 * @return array
+		 */
+		function wps_membership_safe_unserialize_array( $value ) {
+			if ( is_array( $value ) ) {
+				return $value;
+			}
+
+			if ( ! is_string( $value ) || '' === $value || ! is_serialized( $value ) ) {
+				return array();
+			}
+
+			$unserialized = @unserialize( trim( $value ), array( 'allowed_classes' => false ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize, WordPress.PHP.NoSilencedErrors.Discouraged
+			return is_array( $unserialized ) ? $unserialized : array();
+		}
+	}
+
+	add_filter( 'is_protected_meta', 'wps_membership_protect_plan_meta', 10, 2 );
+
+	/**
+	 * Mark plan settings meta as protected so it cannot be written through the core
+	 * custom fields UI, the add-meta AJAX action or the REST API.
+	 *
+	 * @param bool   $protected whether the key is protected.
+	 * @param string $meta_key  meta key.
+	 * @return bool
+	 */
+	function wps_membership_protect_plan_meta( $protected, $meta_key ) {
+		if ( 'plan_obj' === $meta_key || 0 === strpos( (string) $meta_key, 'wps_membership_' ) || 0 === strpos( (string) $meta_key, 'wps_memebership_' ) ) {
+			return true;
+		}
+		return $protected;
+	}
+
 	add_action( 'admin_init', 'wps_mfw_set_cron_for_plugin_notification' );
 	add_action( 'wps_wgm_check_for_notification_update', 'wps_mfw_save_notice_message' );
 	add_action( 'wp_ajax_wps_mfw_dismiss_notice_banner', 'wps_mfw_dismiss_notice_banner_callback' );
@@ -492,7 +535,7 @@ if ( true === $wps_membership_plugin_activation['status'] ) {
 	add_action( 'admin_notices', 'wps_banner_notification_plugin_html' );
 	if ( ! function_exists( 'wps_banner_notification_plugin_html' ) ) {
 		/**
-		 * Common Function To show banner image on Wordpress dashboard, plugin page and plugin home page.
+		 * Common Function To show banner image on plugin page and plugin home page.
 		 *
 		 * @return void
 		 */
@@ -503,7 +546,7 @@ if ( true === $wps_membership_plugin_activation['status'] ) {
 				return;
 			}
 
-			$target_screens = array( 'plugins', 'dashboard', 'wp-swings_page_home' );
+			$target_screens = array( 'plugins', 'wp-swings_page_home' );
 			if ( in_array( $screen->id, $target_screens, true ) ) {
 
 				$banner_id = get_option( 'wps_wgm_notify_new_banner_id', false );
@@ -515,9 +558,9 @@ if ( true === $wps_membership_plugin_activation['status'] ) {
 					if ( $hidden_banner_id < $banner_id && ! empty( $banner_image ) && ! empty( $banner_url ) ) {
 
 						?>
-							<div class="wps-offer-notice notice notice-warning is-dismissible">
+							<div class="wps-offer-notice notice notice-warning is-dismissible" style="padding: 0; border: none; overflow: hidden;">
 								<div class="notice-container">
-									<a href="<?php echo esc_url( $banner_url ); ?>" target="_blank"><img src="<?php echo esc_url( $banner_image ); ?>" alt="Subscription cards"/></a>
+									<a href="<?php echo esc_url( $banner_url ); ?>" target="_blank"><img src="<?php echo esc_url( $banner_image ); ?>" alt="Subscription cards" style="display: block; width: 100%; max-width: 100%; height: auto;"/></a>
 								</div>
 								<button type="button" class="notice-dismiss dismiss_banner" id="dismiss-banner"><span class="screen-reader-text">Dismiss this notice.</span></button>
 							</div>
