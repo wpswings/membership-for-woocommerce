@@ -465,6 +465,7 @@ Please visit the [**WP Swings Knowledgebase**](https://support.wpswings.com/word
 * New : Cancellation survey + retention offer — reason survey before cancelling, per-reason save offer (coupon or pause instead), cancel reasons report with CSV export (Purchase & Role modes).
 * New : Member badges on product reviews and post comments — per plan/level label, color and icon, highest level wins, classic and block themes (Purchase & Role modes).
 * New : Bulk extend / shift expiry dates — filter by plan/level, status and upcoming expiry (or pick on the Members list), preview, background batches, optional member email, full old → new log with batch undo (Purchase & Role modes).
+* New : Membership Pricing Table — Gutenberg block, [wps_membership_pricing_table] shortcode and Elementor widget; cards or comparison layout, auto price/duration/trial/benefits, custom ✓/✗ feature rows, "Most popular" highlight, "Current plan" for members (Purchase & Role modes).
 
 = 3.1.4 - Released on 20 Nov 2026 =
 * Fix : Fixed a payment bypass vulnerability that let an unauthenticated visitor obtain a membership for free by tampering with the checkout request; plan price, title and status are now always read from the stored plan record. Reported by Alessandro Greco (Aleff) and Giovanbattista Ianni of the University of Calabria.
