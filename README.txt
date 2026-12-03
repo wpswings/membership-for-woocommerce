@@ -461,6 +461,7 @@ Please visit the [**WP Swings Knowledgebase**](https://support.wpswings.com/word
 == Changelog ==
 
 = 3.2.0 - Unreleased =
+* New : Pause / Freeze Membership — members pause instead of cancelling; expiry shifts by the paused days, auto-resume, admin pause/resume, paused/resuming-soon/resumed emails (Purchase & Role modes).
 * New : Cancellation survey + retention offer — reason survey before cancelling, per-reason save offer (coupon or pause instead), cancel reasons report with CSV export (Purchase & Role modes).
 
 = 3.1.4 - Released on 20 Nov 2026 =
