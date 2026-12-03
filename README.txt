@@ -463,6 +463,7 @@ Please visit the [**WP Swings Knowledgebase**](https://support.wpswings.com/word
 = 3.2.0 - Unreleased =
 * New : Pause / Freeze Membership — members pause instead of cancelling; expiry shifts by the paused days, auto-resume, admin pause/resume, paused/resuming-soon/resumed emails (Purchase & Role modes).
 * New : Cancellation survey + retention offer — reason survey before cancelling, per-reason save offer (coupon or pause instead), cancel reasons report with CSV export (Purchase & Role modes).
+* New : Member badges on product reviews and post comments — per plan/level label, color and icon, highest level wins, classic and block themes (Purchase & Role modes).
 
 = 3.1.4 - Released on 20 Nov 2026 =
 * Fix : Fixed a payment bypass vulnerability that let an unauthenticated visitor obtain a membership for free by tampering with the checkout request; plan price, title and status are now always read from the stored plan record. Reported by Alessandro Greco (Aleff) and Giovanbattista Ianni of the University of Calabria.
