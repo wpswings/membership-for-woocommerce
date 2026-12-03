@@ -461,6 +461,11 @@ Please visit the [**WP Swings Knowledgebase**](https://support.wpswings.com/word
 == Changelog ==
 
 = 3.2.0 - Unreleased =
+* New : Pause / Freeze Membership — members pause instead of cancelling; expiry shifts by the paused days, auto-resume, admin pause/resume, paused/resuming-soon/resumed emails (Purchase & Role modes).
+* New : Cancellation survey + retention offer — reason survey before cancelling, per-reason save offer (coupon or pause instead), cancel reasons report with CSV export (Purchase & Role modes).
+* New : Member badges on product reviews and post comments — per plan/level label, color and icon, highest level wins, classic and block themes (Purchase & Role modes).
+* New : Bulk extend / shift expiry dates — filter by plan/level, status and upcoming expiry (or pick on the Members list), preview, background batches, optional member email, full old → new log with batch undo (Purchase & Role modes).
+* New : Membership Pricing Table — Gutenberg block, [wps_membership_pricing_table] shortcode and Elementor widget; cards or comparison layout, auto price/duration/trial/benefits, custom ✓/✗ feature rows, "Most popular" highlight, "Current plan" for members (Purchase & Role modes).
 * New : "Membership Content" block — show/hide inner blocks for members, selected plans/levels, non-members, logged-out or expired members with a fallback (message, login link, pricing table); optional "Membership Visibility" panel on all core blocks and on Elementor elements. Checked on the server, so content never leaks into page source, REST or feeds.
 
 = 3.1.4 - Released on 20 Nov 2026 =
