@@ -1,0 +1,69 @@
+/* Membership pricing table — inherits theme colors so it works on light and dark backgrounds. */
+.mfw-pt {
+	--mfw-pt-accent: var(--wp--preset--color--primary, var(--wp--preset--color--contrast, #2271b1));
+	--mfw-pt-line: color-mix(in srgb, currentColor 16%, transparent);
+	--mfw-pt-soft: color-mix(in srgb, currentColor 4%, transparent);
+	color: inherit;
+	margin: 1.5em 0;
+}
+.mfw-pt--cards {
+	display: grid;
+	grid-template-columns: repeat(var(--mfw-pt-cols, 3), minmax(0, 1fr));
+	gap: 20px;
+	align-items: stretch;
+	padding-top: 14px;
+}
+.mfw-pt-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 28px 22px 22px;
+	border: 1px solid var(--mfw-pt-line);
+	border-radius: 12px;
+	background: var(--mfw-pt-soft);
+}
+.mfw-pt-card.is-highlight {
+	border: 2px solid var(--mfw-pt-accent);
+	box-shadow: 0 8px 28px color-mix(in srgb, var(--mfw-pt-accent) 18%, transparent);
+}
+.mfw-pt-badge {
+	display: inline-block;
+	padding: 2px 10px;
+	border-radius: 999px;
+	font-size: 0.75em;
+	font-weight: 600;
+	background: var(--mfw-pt-accent);
+	color: var(--wp--preset--color--base, #fff);
+}
+.mfw-pt-card .mfw-pt-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+.mfw-pt-name { margin: 0; font-size: 1.25em; }
+.mfw-pt-price { font-size: 1.8em; font-weight: 700; line-height: 1.2; }
+.mfw-pt-duration, .mfw-pt-trial, .mfw-pt-desc { opacity: 0.8; font-size: 0.92em; margin: 0; }
+.mfw-pt-trial { font-weight: 600; opacity: 1; }
+.mfw-pt-features, .mfw-pt-benefits { list-style: none; margin: 10px 0 16px; padding: 0; flex: 1 1 auto; }
+.mfw-pt-features li, .mfw-pt-benefits li { padding: 4px 0; }
+.mfw-pt-features li.is-off { opacity: 0.55; }
+.mfw-pt-yes { color: #1a7f37; font-weight: 700; }
+.mfw-pt-no { color: #b32d2e; font-weight: 700; }
+.mfw-pt-cta { display: block; text-align: center; text-decoration: none; }
+.mfw-pt-cta--current {
+	padding: 0.6em 1em;
+	border: 1px dashed var(--mfw-pt-line);
+	border-radius: 6px;
+	opacity: 0.85;
+	cursor: default;
+}
+.mfw-pt-scroll { overflow-x: auto; }
+.mfw-pt--table table { width: 100%; border-collapse: collapse; min-width: 480px; }
+.mfw-pt--table th, .mfw-pt--table td { padding: 12px; border-bottom: 1px solid var(--mfw-pt-line); text-align: center; vertical-align: top; }
+.mfw-pt--table tbody th { text-align: left; font-weight: 600; }
+.mfw-pt--table thead th > span { display: block; }
+.mfw-pt--table th.is-highlight { background: color-mix(in srgb, var(--mfw-pt-accent) 10%, transparent); }
+@media (max-width: 782px) {
+	.mfw-pt--cards { grid-template-columns: 1fr; }
+}
+@media (prefers-color-scheme: dark) {
+	.mfw-pt-yes { color: #4ac26b; }
+	.mfw-pt-no { color: #f07178; }
+}
