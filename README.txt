@@ -470,6 +470,7 @@ Please visit the [**WP Swings Knowledgebase**](https://support.wpswings.com/word
 * New : Member early access / pre-sale — per-product public launch date and eligible plans/levels; non-members see "Coming soon" + join CTA and cannot add to cart (classic, AJAX, Store API / block checkout); optional hide-until-launch, countdown and member email (Purchase & Role modes).
 * New : Win-back emails for expired/cancelled members — up to 3 timed emails with personal single-use coupons and a one-click rejoin link that pre-applies the coupon; stops on rejoin; report of emails sent, rejoins and recovered revenue (Purchase & Role modes).
 * New : Download limits per plan/level — N downloads per day/week/month/membership term, enforced in the WooCommerce download handler, free re-downloads within a window, usage shown in My Account, admin view/reset (Purchase & Role modes).
+* New : Magic-link (passwordless) login — "Email me a login link" on the Membership Login form and My Account login plus [wps_membership_magic_login]; single-use, hashed, expiring tokens, rate limited, no account enumeration, reCAPTCHA support.
 
 = 3.1.4 - Released on 20 Nov 2026 =
 * Fix : Fixed a payment bypass vulnerability that let an unauthenticated visitor obtain a membership for free by tampering with the checkout request; plan price, title and status are now always read from the stored plan record. Reported by Alessandro Greco (Aleff) and Giovanbattista Ianni of the University of Calabria.
