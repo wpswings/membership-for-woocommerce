@@ -1,0 +1,2683 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Call to an undefined method WC_Email\:\:trigger\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\{member_status\: ''complete'', member_actions\: ''''\} will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\{member_status\: mixed, member_actions\: mixed\} will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array\<mixed, mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-list will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-list\<string\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Call to function is_object\(\) with WP_User will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Cannot access property \$user_name on WP_User\|false\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Constant DB_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 16
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 27
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 40
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Found usage of constant DOING_AJAX\. Use wp_doing_ajax\(\) instead\.$#'
+			identifier: phpstanWP.wpConstant.fetch
+			count: 2
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Loose comparison using \=\= between '''' and int\<1, max\> will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 5
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Method Membership_For_Woocommerce_Admin\:\:wps_membership_create_plan_reg_callback\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 2
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Method Membership_For_Woocommerce_Admin\:\:wps_wpr_send_offer_message_on_whatsapp\(\) should return object but returns false\.$#'
+			identifier: return.type
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Method Membership_For_Woocommerce_Admin\:\:wps_wpr_send_offer_message_via_sms\(\) should return object but returns false\.$#'
+			identifier: return.type
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Method Membership_For_Woocommerce_Admin\:\:wps_wpr_send_offer_messages_via_email\(\) should return object but returns false\.$#'
+			identifier: return.type
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Offset ''ID'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 20
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Offset ''ID'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Offset ''decimal_point'' on array\{decimal_point\: string, thousands_sep\: string, int_curr_symbol\: string, currency_symbol\: string, mon_decimal_point\: string, mon_thousands_sep\: string, positive_sign\: string, negative_sign\: string, \.\.\.\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Offset ''membership_billing_email'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 3
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Offset ''wps_membership_plan_duration'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 4
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Offset ''wps_membership_plan_duration_type'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 4
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Offset ''wps_membership_plan_name_access_type'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 4
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Offset ''wps_membership_subscription'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 2
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Offset ''wps_membership_subscription'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$column is the column to create\.\)\: Unexpected token "\[", expected type at offset 57 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$column_name assign value to column name\.\)\: Unexpected token "\[", expected type at offset 86 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$contactmethods is the method to add new column\.\)\: Unexpected token "\[", expected type at offset 52 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$user_id is the user id of the current user\.\)\: Unexpected token "\[", expected type at offset 146 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$val return the value\.\)\: Unexpected token "\[", expected type at offset 45 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\[type\]\)\: Unexpected token "\[", expected type at offset 109 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\[type\]\)\: Unexpected token "\[", expected type at offset 120 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\[type\]\)\: Unexpected token "\[", expected type at offset 210 on line 7$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(array\.\)\: Unexpected token "\.", expected TOKEN_HORIZONTAL_WS at offset 126 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(array\.\)\: Unexpected token "\.", expected TOKEN_HORIZONTAL_WS at offset 131 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$args of function get_terms expects array\{taxonomy\?\: array\<string\>\|string, object_ids\?\: array\<int\>\|int, orderby\?\: string, order\?\: string, hide_empty\?\: bool\|int, include\?\: array\<int\>\|string, exclude\?\: array\<int\>\|string, exclude_tree\?\: array\<int\>\|string, \.\.\.\}, ''product_tag'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$format of function gmdate expects string, int\|false given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$id of class WP_User constructor expects int\|object\|string, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_membership_get_meta_data expects string, int given\.$#'
+			identifier: argument.type
+			count: 29
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_membership_get_meta_data expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 21
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_membership_get_meta_data expects string, int\<1, max\>\|WP_Error given\.$#'
+			identifier: argument.type
+			count: 7
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_membership_update_meta_data expects string, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_membership_update_meta_data expects string, int given\.$#'
+			identifier: argument.type
+			count: 18
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_membership_update_meta_data expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 4
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_membership_update_meta_data expects string, int\<1, max\>\|WP_Error given\.$#'
+			identifier: argument.type
+			count: 14
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$post_id of function get_post_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 3
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$postarr of function wp_insert_post expects array\{ID\?\: int, post_author\?\: int, post_date\?\: string, post_date_gmt\?\: string, post_content\?\: string, post_content_filtered\?\: string, post_title\?\: string, post_excerpt\?\: string, \.\.\.\}, array\{post_type\: ''wps_cpt_members'', post_status\: ''publish'', post_author\: string\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int given\.$#'
+			identifier: argument.type
+			count: 5
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function get_user_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function get_userdata expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#2 \$args of function register_post_type expects array\{label\?\: string, labels\?\: array\<string\>, description\?\: string, public\?\: bool, hierarchical\?\: bool, exclude_from_search\?\: bool, publicly_queryable\?\: bool, show_ui\?\: bool, \.\.\.\}, array\{labels\: array\{name\: string, singular_name\: string, add_new\: string, all_items\: string, add_new_item\: string, edit_item\: string, new_item\: string, view_item\: string, \.\.\.\}, public\: true, has_archive\: false, show_ui\: true, publicly_queryable\: true, query_var\: true, capability_type\: ''post'', hierarchical\: false, \.\.\.\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#2 \$offset of function array_splice expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#2 \$post of function get_post_field expects int\|WP_Post\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#2 \$timestamp of function gmdate expects int, string given\.$#'
+			identifier: argument.type
+			count: 8
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#2 \$user_id of function get_the_author_meta expects int\|false, string given\.$#'
+			identifier: argument.type
+			count: 4
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#3 \$index of method Membership_For_Woocommerce_Admin\:\:wps_msfw_insert_org_key_value_pair\(\) expects string, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#3 \$length of function array_splice expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_membership_get_meta_data expects string, true given\.$#'
+			identifier: argument.type
+			count: 113
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#3 \$value of function curl_setopt expects bool, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_membership_update_meta_data expects string, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 6
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_membership_update_meta_data expects string, array\<string, string\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_membership_update_meta_data expects string, int given\.$#'
+			identifier: argument.type
+			count: 7
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_membership_update_meta_data expects string, int\|false given\.$#'
+			identifier: argument.type
+			count: 8
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#5 \$media of function wp_enqueue_style expects string, false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 3
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$actions in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 3
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$all_posts in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$current_date might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$data in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$default might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$error_count might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$expiry in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$mfw_button_index in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 10
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$plan_obj might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$post_data might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$success_count might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$time_duration might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$time_duration_type might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$unmatch_count might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$user in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^While loop condition is always true\.$#'
+			identifier: while.alwaysTrue
+			count: 2
+			path: admin/class-membership-for-woocommerce-admin.php
+
+		-
+			message: '#^Action callback returns bool but should not return anything\.$#'
+			identifier: return.void
+			count: 1
+			path: admin/classes/class-wps-membership-free-shipping-method.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_membership_get_meta_data expects string, true given\.$#'
+			identifier: argument.type
+			count: 3
+			path: admin/classes/class-wps-membership-free-shipping-method.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/partials/membership-for-woocommerce-admin-dashboard.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/membership-for-woocommerce-admin-dashboard.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/membership-for-woocommerce-admin-dashboard.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$argu is the argument\.\)\: Unexpected token "\[", expected type at offset 46 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/partials/membership-for-woocommerce-developer.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: admin/partials/membership-for-woocommerce-system-status.php
+
+		-
+			message: '#^Variable \$wp_key in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: admin/partials/membership-for-woocommerce-system-status.php
+
+		-
+			message: '#^Offset ''membership_billing_address_1'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/partials/templates/admin-ajax-templates/members-plans-preview.php
+
+		-
+			message: '#^Offset ''membership_billing_address_2'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/partials/templates/admin-ajax-templates/members-plans-preview.php
+
+		-
+			message: '#^Offset ''membership_billing_city'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/partials/templates/admin-ajax-templates/members-plans-preview.php
+
+		-
+			message: '#^Offset ''membership_billing_company'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/partials/templates/admin-ajax-templates/members-plans-preview.php
+
+		-
+			message: '#^Offset ''membership_billing_country'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/partials/templates/admin-ajax-templates/members-plans-preview.php
+
+		-
+			message: '#^Offset ''membership_billing_email'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 2
+			path: admin/partials/templates/admin-ajax-templates/members-plans-preview.php
+
+		-
+			message: '#^Offset ''membership_billing_first_name'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/partials/templates/admin-ajax-templates/members-plans-preview.php
+
+		-
+			message: '#^Offset ''membership_billing_last_name'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/partials/templates/admin-ajax-templates/members-plans-preview.php
+
+		-
+			message: '#^Offset ''membership_billing_phone'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/partials/templates/admin-ajax-templates/members-plans-preview.php
+
+		-
+			message: '#^Offset ''membership_billing_postcode'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/partials/templates/admin-ajax-templates/members-plans-preview.php
+
+		-
+			message: '#^Offset ''membership_billing_state'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/partials/templates/admin-ajax-templates/members-plans-preview.php
+
+		-
+			message: '#^Offset ''post_content'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/partials/templates/admin-ajax-templates/members-plans-preview.php
+
+		-
+			message: '#^Offset ''post_title'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/partials/templates/admin-ajax-templates/members-plans-preview.php
+
+		-
+			message: '#^Offset ''wps_membership_plan_price'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/partials/templates/admin-ajax-templates/members-plans-preview.php
+
+		-
+			message: '#^Parameter \#1 \$order of class WC_Order constructor expects int\|object, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/templates/admin-ajax-templates/members-plans-preview.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_membership_get_meta_data expects string, true given\.$#'
+			identifier: argument.type
+			count: 4
+			path: admin/partials/templates/admin-ajax-templates/members-plans-preview.php
+
+		-
+			message: '#^Variable \$member_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/templates/admin-ajax-templates/members-plans-preview.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_membership_get_meta_data expects string, true given\.$#'
+			identifier: argument.type
+			count: 5
+			path: admin/partials/templates/admin-ajax-templates/membership-plan-preview.php
+
+		-
+			message: '#^Variable \$instance might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/partials/templates/admin-ajax-templates/membership-plan-preview.php
+
+		-
+			message: '#^Parameter \#1 \$order of class WC_Order constructor expects int\|object, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/templates/members-templates/wps-members-plans-billing.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_membership_get_meta_data expects string, true given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/partials/templates/members-templates/wps-members-plans-billing.php
+
+		-
+			message: '#^Variable \$post might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: admin/partials/templates/members-templates/wps-members-plans-billing.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/templates/members-templates/wps-members-plans-details.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_membership_get_meta_data expects string, true given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/templates/members-templates/wps-members-plans-details.php
+
+		-
+			message: '#^Variable \$instance might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: admin/partials/templates/members-templates/wps-members-plans-details.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/templates/membership-registration/membership-for-woocommerce-add-member.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/partials/templates/membership-registration/membership-for-woocommerce-membership-restriction.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_membership_get_meta_data expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/partials/templates/membership-registration/membership-for-woocommerce-membership-restriction.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 6
+			path: admin/partials/templates/membership-registration/membership-for-woocommerce-membership-restriction.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_membership_get_meta_data expects string, true given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/partials/templates/membership-registration/membership-for-woocommerce-membership-restriction.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 5
+			path: admin/partials/templates/membership-templates/membership-for-woocommerce-offer-notify-settings.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/templates/membership-templates/membership-for-woocommerce-offer-notify-settings.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 12
+			path: admin/partials/templates/membership-templates/membership-for-woocommerce-reports-settings.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: admin/partials/templates/membership-templates/wps-membership-plans-creation.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/partials/templates/membership-templates/wps-membership-plans-creation.php
+
+		-
+			message: '#^Parameter \#2 \.\.\.\$args of function array_merge expects array, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/templates/membership-templates/wps-membership-plans-creation.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_membership_get_meta_data expects string, true given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/partials/templates/membership-templates/wps-membership-plans-creation.php
+
+		-
+			message: '#^Variable \$instance might not be defined\.$#'
+			identifier: variable.undefined
+			count: 21
+			path: admin/partials/templates/membership-templates/wps-membership-plans-creation.php
+
+		-
+			message: '#^Variable \$settings_fields might not be defined\.$#'
+			identifier: variable.undefined
+			count: 15
+			path: admin/partials/templates/membership-templates/wps-membership-plans-creation.php
+
+		-
+			message: '#^Variable \$instance might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: admin/partials/templates/membership-templates/wps-membership-supported-gateway.php
+
+		-
+			message: '#^Variable \$payment_gateways in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: admin/partials/templates/membership-templates/wps-membership-supported-gateway.php
+
+		-
+			message: '#^Access to an undefined property WC_Order\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Access to an undefined property WP_Post\:\:\$wps_parent_order\.$#'
+			identifier: property.notFound
+			count: 4
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Binary operation "\-" between non\-falsy\-string and 1 results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 2
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Call to an undefined method WC_Session\:\:set_customer_session_cookie\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\{mixed\} will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Method Membership_For_Woocommerce_Common\:\:wps_mfw_send_sms_community_members\(\) should return object but returns array\<string, bool\|string\>\.$#'
+			identifier: return.type
+			count: 1
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Offset ''ID'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 3
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Offset ''wps_membership_plan_duration'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Offset ''wps_membership_plan_duration_type'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Offset ''wps_membership_plan_name_access_type'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Offset ''wps_membership_subscription'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$user_id is the id of new registered user\.\)\: Unexpected token "\[", expected type at offset 45 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Parameter \#1 \$format of function gmdate expects string, int\|false given\.$#'
+			identifier: argument.type
+			count: 2
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_membership_get_meta_data expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_membership_get_meta_data expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_membership_update_meta_data expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_membership_update_meta_data expects string, int\<1, max\>\|WP_Error given\.$#'
+			identifier: argument.type
+			count: 14
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Parameter \#1 \$sub_folder of class Membership_Activity_Helper constructor expects bool, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of method Membership_For_Woocommerce_Common\:\:wps_mfw_send_sms_community_members\(\) expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Parameter \#2 \$timestamp of function gmdate expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_membership_get_meta_data expects string, true given\.$#'
+			identifier: argument.type
+			count: 16
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_membership_update_meta_data expects string, array\<string\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_membership_update_meta_data expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Property Membership_For_Woocommerce_Common\:\:\$version is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 7
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Variable \$_user in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Variable \$expiry_date might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Variable \$order in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Variable \$order_st might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Variable \$post_data might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Variable \$product_array in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Variable \$time_duration might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Variable \$time_duration_type might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Variable \$user_name in empty\(\) is never defined\.$#'
+			identifier: empty.variable
+			count: 1
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Variable \$value might not be defined\.$#'
+			identifier: variable.undefined
+			count: 14
+			path: common/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Offset ''name'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: includes/class-membership-activity-helper.php
+
+		-
+			message: '#^Offset ''tmp_name'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: includes/class-membership-activity-helper.php
+
+		-
+			message: '#^Offset ''type'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: includes/class-membership-activity-helper.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(string\.\)\: Unexpected token "\.", expected TOKEN_HORIZONTAL_WS at offset 75 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-membership-activity-helper.php
+
+		-
+			message: '#^Parameter \#1 \$haystack of function strrchr expects string, false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-membership-activity-helper.php
+
+		-
+			message: '#^Parameter \#1 \$path of function move_uploaded_file expects string, false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-membership-activity-helper.php
+
+		-
+			message: '#^Property Membership_Activity_Helper\:\:\$base_dir is unused\.$#'
+			identifier: property.unused
+			count: 1
+			path: includes/class-membership-activity-helper.php
+
+		-
+			message: '#^Property Membership_Activity_Helper\:\:\$base_url is unused\.$#'
+			identifier: property.unused
+			count: 1
+			path: includes/class-membership-activity-helper.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$network_wide is for multisite\.\)\: Unexpected token "\[", expected type at offset 81 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-membership-for-woocommerce-activator.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_membership_update_meta_data expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 8
+			path: includes/class-membership-for-woocommerce-activator.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_membership_update_meta_data expects string, int given\.$#'
+			identifier: argument.type
+			count: 4
+			path: includes/class-membership-for-woocommerce-activator.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$order is the order\.\)\: Unexpected token "\[", expected type at offset 55 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-membership-for-woocommerce-common.php
+
+		-
+			message: '#^Call to an undefined method Membership_Activity_Helper\:\:create_pdf_n_upload\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Call to an undefined method WC_Email\:\:trigger\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-list\<list\<string\>\|false\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Cannot access property \$ID on false\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Default value of the parameter \#1 \$post \(string\) of method Membership_For_Woocommerce_Global_Functions\:\:get_member_details\(\) is incompatible with type object\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Method Membership_For_Woocommerce_Global_Functions\:\:create_membership_for_customer\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Offset ''ID'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Offset ''membership_billing_address_1'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Offset ''membership_billing_address_2'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Offset ''membership_billing_city'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Offset ''membership_billing_company'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Offset ''membership_billing_country'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Offset ''membership_billing_email'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Offset ''membership_billing_email'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 2
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Offset ''membership_billing_first_name'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Offset ''membership_billing_first_name'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Offset ''membership_billing_last_name'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Offset ''membership_billing_last_name'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Offset ''membership_billing_phone'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Offset ''membership_billing_phone'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Offset ''membership_billing_postcode'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Offset ''membership_billing_state'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Offset ''payment_method'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 2
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Offset ''post_title'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Offset ''post_title'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 3
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Offset ''wps_membership_plan_price'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 6
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(array\.\)\: Unexpected token "\.", expected TOKEN_HORIZONTAL_WS at offset 101 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Parameter \#1 \$cat_id of function get_the_category_by_ID expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Parameter \#1 \$cat_id of method Membership_For_Woocommerce_Global_Functions\:\:get_category_title\(\) expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_membership_get_meta_data expects string, int given\.$#'
+			identifier: argument.type
+			count: 3
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_membership_get_meta_data expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 3
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_membership_get_meta_data expects string, int\<1, max\>\|WP_Error given\.$#'
+			identifier: argument.type
+			count: 6
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_membership_get_meta_data expects string, int\<min, \-1\>\|int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 4
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_membership_update_meta_data expects string, int\<1, max\>\|WP_Error given\.$#'
+			identifier: argument.type
+			count: 9
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Parameter \#1 \$product_id of method Membership_For_Woocommerce_Global_Functions\:\:get_product_title\(\) expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Parameter \#1 \$sub_folder of class Membership_Activity_Helper constructor expects bool, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<min, \-1\>\|int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function get_user_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 5
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function update_user_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Parameter \#2 \$timestamp of function gmdate expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_membership_get_meta_data expects string, true given\.$#'
+			identifier: argument.type
+			count: 33
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_membership_update_meta_data expects string, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_membership_update_meta_data expects string, array\<string, string\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_membership_update_meta_data expects string, int\<min, \-1\>\|int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_membership_update_meta_data expects string, int\|false given\.$#'
+			identifier: argument.type
+			count: 2
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Variable \$categories in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Variable \$order_st might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Variable \$pdf_location might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Variable \$products in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Variable \$user_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: includes/class-membership-for-woocommerce-global-functions.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-list\<array\{name\: array\|string, value\: mixed\}\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: includes/class-membership-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Cannot unset offset ''wps\-mfw\-show\-counter'' on non\-empty\-list\<array\{name\: array\<string\>\|string, value\: mixed\}\>\.$#'
+			identifier: unset.offset
+			count: 1
+			path: includes/class-membership-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: includes/class-membership-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 11
+			path: includes/class-membership-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Method Membership_For_Woocommerce_Onboarding_Steps\:\:get_instance\(\) has invalid return type Onboarding\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-membership-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: includes/class-membership-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Offset ''name'' on array\{name\: array\|string, value\: mixed\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: includes/class-membership-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$_instance object of onboarding\.\)\: Unexpected token "\$_instance", expected type at offset 74 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-membership-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#1 \$response of function wp_remote_retrieve_response_code expects array\|WP_Error, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-membership-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#1 \$stack of function array_push expects array, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-membership-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#1 \$submission of method Membership_For_Woocommerce_Onboarding_Steps\:\:wps_mfw_handle_form_submission_for_hubspot\(\) expects bool, list\<array\<string, mixed\>\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-membership-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#2 \$post_params of method Membership_For_Woocommerce_Onboarding_Steps\:\:wps_mfw_hic_post\(\) expects array, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-membership-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#3 \$headers of method Membership_For_Woocommerce_Onboarding_Steps\:\:wps_mfw_hic_post\(\) expects array, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-membership-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#4 \$ver of function wp_enqueue_script expects bool\|string\|null, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 4
+			path: includes/class-membership-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#4 \$ver of function wp_enqueue_style expects bool\|string\|null, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 6
+			path: includes/class-membership-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Variable \$action_type in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: includes/class-membership-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Variable \$current_user_email might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: includes/class-membership-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: includes/class-membership-for-woocommerce-talk-to-expert-form.php
+
+		-
+			message: '#^Property WooCommerce\:\:\$countries \(WC_Countries\) in empty\(\) is not falsy\.$#'
+			identifier: empty.property
+			count: 1
+			path: includes/class-membership-for-woocommerce-talk-to-expert-form.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 15
+			path: includes/class-membership-for-woocommerce.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/class-membership-for-woocommerce.php
+
+		-
+			message: '#^Default value of the parameter \#1 \$mfw_components \(array\) of method Membership_For_Woocommerce\:\:wps_mfw_plug_generate_html\(\) is incompatible with type string\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: includes/class-membership-for-woocommerce.php
+
+		-
+			message: '#^Loose comparison using \=\= between 8 and 8 will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: includes/class-membership-for-woocommerce.php
+
+		-
+			message: '#^Method Membership_For_Woocommerce\:\:mfw_get_onboard\(\) has invalid return type Membership_For_Woocommerce_Onboard\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-membership-for-woocommerce.php
+
+		-
+			message: '#^Method Membership_For_Woocommerce\:\:mfw_get_onboard\(\) should return Membership_For_Woocommerce_Onboard but returns string\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/class-membership-for-woocommerce.php
+
+		-
+			message: '#^Method Membership_For_Woocommerce\:\:wps_saved_notice_hook_name\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: includes/class-membership-for-woocommerce.php
+
+		-
+			message: '#^Call to function in_array\(\) with arguments ''mfw_choose…''\|''mfw_role_based…'', array\{''mfw_choose…'', ''mfw_role_based…''\} and true will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: includes/mode/class-mfw-admin-assets.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 6
+			path: includes/mode/class-mfw-admin-assets.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 6
+			path: includes/mode/class-mfw-admin-assets.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/mode/class-mfw-onboarding-mode-screen.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/mode/class-mfw-onboarding-mode-screen.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/role-based/admin/partials/role-based-settings.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/role-based/admin/partials/role-based-settings.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: includes/role-based/admin/partials/role-based-settings.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, float\|int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: includes/role-based/admin/partials/role-based-settings.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/role-based/admin/partials/role-based-settings.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int given\.$#'
+			identifier: argument.type
+			count: 5
+			path: includes/role-based/admin/partials/role-based-settings.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/role-based/admin/partials/role-based-settings.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 3
+			path: includes/role-based/class-mfw-role-based-dashboard-widget.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_product_id\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/role-based/class-mfw-role-based-paid-access.php
+
+		-
+			message: '#^Parameter \#1 \$from of function wc_format_price_range expects string, float\|false given\.$#'
+			identifier: argument.type
+			count: 2
+			path: includes/role-based/class-mfw-role-based-pricing.php
+
+		-
+			message: '#^Parameter \#1 \$regular_price of function wc_format_sale_price expects string, float given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/role-based/class-mfw-role-based-pricing.php
+
+		-
+			message: '#^Parameter \#2 \$product of static method Mfw_Role_Based_Pricing\:\:variable_price_html\(\) expects WC_Product_Variable, WC_Product given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/role-based/class-mfw-role-based-pricing.php
+
+		-
+			message: '#^Parameter \#2 \$sale_price of function wc_format_sale_price expects string, float given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/role-based/class-mfw-role-based-pricing.php
+
+		-
+			message: '#^Parameter \#2 \$to of function wc_format_price_range expects string, float\|false given\.$#'
+			identifier: argument.type
+			count: 2
+			path: includes/role-based/class-mfw-role-based-pricing.php
+
+		-
+			message: '#^Parameter \#1 \$price of method WC_Product\:\:set_price\(\) expects string, float given\.$#'
+			identifier: argument.type
+			count: 2
+			path: includes/role-based/data/class-mfw-role-based-repository.php
+
+		-
+			message: '#^Parameter \#1 \$price of method WC_Product\:\:set_regular_price\(\) expects string, float given\.$#'
+			identifier: argument.type
+			count: 2
+			path: includes/role-based/data/class-mfw-role-based-repository.php
+
+		-
+			message: '#^Parameter \#1 \$value of function wc_format_localized_decimal expects string, float given\.$#'
+			identifier: argument.type
+			count: 2
+			path: includes/role-based/public/partials/myaccount-level-benefits.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, float\|int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: includes/role-based/public/partials/myaccount-role-tab.php
+
+		-
+			message: '#^Parameter \#1 \$value of function wc_format_localized_decimal expects string, float given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/role-based/public/partials/myaccount-role-tab.php
+
+		-
+			message: '#^Call to Membership_For_Woocommerce_Activator\:\:membership_for_woocommerce_activate\(\) on a separate line has no effect\.$#'
+			identifier: staticMethod.resultUnused
+			count: 1
+			path: membership-for-woocommerce.php
+
+		-
+			message: '#^Call to method get_meta\(\) on an unknown class WPS_Subscription\.$#'
+			identifier: class.notFound
+			count: 1
+			path: membership-for-woocommerce.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 5
+			path: membership-for-woocommerce.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: membership-for-woocommerce.php
+
+		-
+			message: '#^Function as_next_scheduled_action not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: membership-for-woocommerce.php
+
+		-
+			message: '#^Function as_schedule_recurring_action not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: membership-for-woocommerce.php
+
+		-
+			message: '#^Function wps_membership_get_meta_data\(\) should return string but returns int\.$#'
+			identifier: return.type
+			count: 1
+			path: membership-for-woocommerce.php
+
+		-
+			message: '#^Instantiated class WPS_Subscription not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: membership-for-woocommerce.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$network_wide is for multiple sites\.\)\: Unexpected token "\[", expected type at offset 68 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: membership-for-woocommerce.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$plugin is the currenct plugin\.\)\: Unexpected token "\[", expected type at offset 76 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: membership-for-woocommerce.php
+
+		-
+			message: '#^Parameter \#1 \$order_id of static method Automattic\\WooCommerce\\Utilities\\OrderUtil\:\:get_order_type\(\) expects int\|WC_Order\|WP_Post, string given\.$#'
+			identifier: argument.type
+			count: 4
+			path: membership-for-woocommerce.php
+
+		-
+			message: '#^Parameter \#1 \$post_id of function get_post_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: membership-for-woocommerce.php
+
+		-
+			message: '#^Parameter \#1 \$post_id of function update_post_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: membership-for-woocommerce.php
+
+		-
+			message: '#^Parameter \#3 \$single of function get_post_meta expects bool, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: membership-for-woocommerce.php
+
+		-
+			message: '#^Parameter \#5 \$media of function wp_enqueue_style expects string, false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: membership-for-woocommerce.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: package/rest-api/class-membership-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Expression in empty\(\) is not falsy\.$#'
+			identifier: empty.expr
+			count: 1
+			path: package/rest-api/version1/class-membership-for-woocommerce-api-process.php
+
+		-
+			message: '#^Method Membership_For_Woocommerce_Api_Process\:\:wps_list_membership_details\(\) should return object but returns array\<string, int\|list\<array\<string, int\|string\>\>\|string\>\.$#'
+			identifier: return.type
+			count: 1
+			path: package/rest-api/version1/class-membership-for-woocommerce-api-process.php
+
+		-
+			message: '#^Method Membership_For_Woocommerce_Api_Process\:\:wps_mfw_default_process\(\) should return object but returns array\<string, mixed\>\.$#'
+			identifier: return.type
+			count: 1
+			path: package/rest-api/version1/class-membership-for-woocommerce-api-process.php
+
+		-
+			message: '#^Method Membership_For_Woocommerce_Api_Process\:\:wps_mfw_get_individual_user_membership_details\(\) should return object but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: package/rest-api/version1/class-membership-for-woocommerce-api-process.php
+
+		-
+			message: '#^Offset ''post_title'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: package/rest-api/version1/class-membership-for-woocommerce-api-process.php
+
+		-
+			message: '#^Offset ''wps_membership_plan_duration'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: package/rest-api/version1/class-membership-for-woocommerce-api-process.php
+
+		-
+			message: '#^Offset ''wps_membership_plan_duration_type'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: package/rest-api/version1/class-membership-for-woocommerce-api-process.php
+
+		-
+			message: '#^Offset ''wps_membership_plan_name_access_type'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: package/rest-api/version1/class-membership-for-woocommerce-api-process.php
+
+		-
+			message: '#^Offset ''wps_membership_plan_price'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: package/rest-api/version1/class-membership-for-woocommerce-api-process.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_membership_get_meta_data expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 8
+			path: package/rest-api/version1/class-membership-for-woocommerce-api-process.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_membership_get_meta_data expects string, true given\.$#'
+			identifier: argument.type
+			count: 10
+			path: package/rest-api/version1/class-membership-for-woocommerce-api-process.php
+
+		-
+			message: '#^Access to an undefined property WC_Order\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 2
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Access to an undefined property WP_Post\:\:\$wps_membership_plan_target_categories\.$#'
+			identifier: property.notFound
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Access to an undefined property WP_Post\:\:\$wps_membership_plan_target_ids\.$#'
+			identifier: property.notFound
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Access to an undefined property WP_Post\:\:\$wps_membership_plan_target_tags\.$#'
+			identifier: property.notFound
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Access to an undefined property WP_Post\:\:\$wps_parent_order\.$#'
+			identifier: property.notFound
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Argument of an invalid type WP_Post supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Call to an undefined method WC_Email\:\:trigger\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Call to an undefined method WC_Session\:\:has_session\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Call to an undefined method WC_Session\:\:set_customer_session_cookie\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array\<int, WP_Term\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array\<int, list\<mixed\>\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 6
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-list will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-list\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Cannot access property \$ID on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Cannot call method get_user_id\(\) on object\|false\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 7
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 8
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Default value of the parameter \#2 \$_product \(false\) of method Membership_For_Woocommerce_Public\:\:wps_membership_products_on_shop_page\(\) is incompatible with type object\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Found usage of constant DOING_AJAX\. Use wp_doing_ajax\(\) instead\.$#'
+			identifier: phpstanWP.wpConstant.fetch
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Function bp_displayed_user_id not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Loose comparison using \=\= between false and false will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 2
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Method Membership_For_Woocommerce_Public\:\:get_all_included_membership\(\) should return array but empty return statement found\.$#'
+			identifier: return.empty
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Method Membership_For_Woocommerce_Public\:\:get_product_terms\(\) should return array but empty return statement found\.$#'
+			identifier: return.empty
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Method Membership_For_Woocommerce_Public\:\:wps_membership_unset_shipping_if_membership_available\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Method Membership_For_Woocommerce_Public\:\:wps_membership_unset_shipping_if_membership_available\(\) should return string but returns array\.$#'
+			identifier: return.type
+			count: 3
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Method Membership_For_Woocommerce_Public\:\:wps_membership_unset_shipping_if_membership_available\(\) should return string but returns array\<mixed\>\.$#'
+			identifier: return.type
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Method Membership_For_Woocommerce_Public\:\:wps_mfw_remove_billing_from_checkout\(\) should return array but empty return statement found\.$#'
+			identifier: return.empty
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Method Membership_For_Woocommerce_Public\:\:wps_mfw_woocommerce_register_post\(\) should return array but returns WP_Error\.$#'
+			identifier: return.type
+			count: 3
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Method Membership_For_Woocommerce_Public\:\:wps_msfw_restrict_purchase_quantity_by_membership\(\) should return bool but empty return statement found\.$#'
+			identifier: return.empty
+			count: 3
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Method Membership_For_Woocommerce_Public\:\:wps_msfw_restrict_purchase_quantity_by_membership\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 3
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Offset ''ID'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 15
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Offset ''ID'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 20
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Offset ''client_id'' does not exist on ''''\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Offset ''client_id'' on '''' in empty\(\) does not exist\.$#'
+			identifier: empty.offset
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Offset ''component'' does not exist on ''''\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Offset ''component'' on '''' in empty\(\) does not exist\.$#'
+			identifier: empty.offset
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Offset ''currency_code'' does not exist on ''''\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Offset ''currency_code'' on '''' in empty\(\) does not exist\.$#'
+			identifier: empty.offset
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Offset ''debug'' on '''' in empty\(\) does not exist\.$#'
+			identifier: empty.offset
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Offset ''disable_funding'' does not exist on ''''\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Offset ''disable_funding'' on '''' in empty\(\) does not exist\.$#'
+			identifier: empty.offset
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Offset ''payment_action'' does not exist on ''''\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Offset ''payment_action'' on '''' in empty\(\) does not exist\.$#'
+			identifier: empty.offset
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Offset ''post_status'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 2
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Offset ''post_status'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Offset ''post_title'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Offset ''post_title'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Offset ''vault'' on '''' in empty\(\) does not exist\.$#'
+			identifier: empty.offset
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Offset ''wps_membership_plan_target_categories'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Offset ''wps_membership_plan_target_ids'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Offset ''wps_membership_plan_target_tags'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Offset ''wps_membership_subscription'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 6
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Offset ''wps_memebership_plan_discount_price'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Offset ''wps_set_maximum_product_purchase_limit'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 2
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$errors are the errors to be return\.\)\: Unexpected token "\[", expected type at offset 106 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$fields are the checkout fields\.\)\: Unexpected token "\[", expected type at offset 55 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$member_id is the id of member\.\)\: Unexpected token "\[", expected type at offset 160 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$member_product is the member price to be return\.\)\: Unexpected token "\[", expected type at offset 60 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$package Package of the shipping method\.\)\: Unexpected token "\[", expected type at offset 155 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$plan_id is the id of current plan\.\)\: Unexpected token "\[", expected type at offset 47 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$plan_obj is the object of current plan\.\)\: Unexpected token "\[", expected type at offset 101 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$product_id is the current product id\.\)\: Unexpected token "\[", expected type at offset 128 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$product_id is the id of the current product\.\)\: Unexpected token "\[", expected type at offset 72 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_membership_get_meta_data expects string, int given\.$#'
+			identifier: argument.type
+			count: 19
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_membership_get_meta_data expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_membership_get_meta_data expects string, int\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_membership_update_meta_data expects string, int given\.$#'
+			identifier: argument.type
+			count: 4
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$order of class WC_Order constructor expects int\|object, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$post of function get_permalink expects int\|WP_Post, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$post of function get_the_title expects int\|WP_Post, string given\.$#'
+			identifier: argument.type
+			count: 5
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, float given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function get_user_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 4
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function get_userdata expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function update_user_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 3
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#2 \$plan_id of method Membership_For_Woocommerce_Public\:\:wps_msfw_membership_update_meta_data\(\) expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#2 \$post of function get_post_field expects int\|WP_Post\|null, string given\.$#'
+			identifier: argument.type
+			count: 3
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#2 \$timestamp of function gmdate expects int, string given\.$#'
+			identifier: argument.type
+			count: 4
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#2 \.\.\.\$args of function array_merge expects array, string given\.$#'
+			identifier: argument.type
+			count: 12
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_membership_get_meta_data expects string, true given\.$#'
+			identifier: argument.type
+			count: 190
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_membership_update_meta_data expects string, int given\.$#'
+			identifier: argument.type
+			count: 13
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_membership_update_meta_data expects string, int\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#5 \$media of function wp_enqueue_style expects string, false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Property WooCommerce\:\:\$cart \(WC_Cart\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Property WooCommerce\:\:\$session \(WC_Session\) in empty\(\) is not falsy\.$#'
+			identifier: empty.property
+			count: 2
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between null and mixed will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between true and false will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 2
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between true and true will always evaluate to true\.$#'
+			identifier: identical.alwaysTrue
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 11
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$all_plan_accessible_prod might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$cat_ids in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$club_membership in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$exclude_product in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$member_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$order_st might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$post_ids in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$product_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$product_tags_discount in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$tag_ids in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: public/class-membership-for-woocommerce-public.php
+
+		-
+			message: '#^Action callback returns bool but should not return anything\.$#'
+			identifier: return.void
+			count: 1
+			path: public/classes/class-wps-membership-free-shipping-method.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_membership_get_meta_data expects string, true given\.$#'
+			identifier: argument.type
+			count: 3
+			path: public/classes/class-wps-membership-free-shipping-method.php
+
+		-
+			message: '#^Variable \$plan_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/partials/templates/membership-templates/wps-membership-billing-modal.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/templates/membership-templates/wps-membership-template.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: public/partials/templates/wps-membership-details-tab.php
+
+		-
+			message: '#^Offset ''post_title'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: public/partials/templates/wps-membership-details-tab.php
+
+		-
+			message: '#^Offset ''wps_membership_plan_price'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: public/partials/templates/wps-membership-details-tab.php
+
+		-
+			message: '#^Offset ''wps_memebership_plan_discount_price'' does not exist on non\-falsy\-string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: public/partials/templates/wps-membership-details-tab.php
+
+		-
+			message: '#^Parameter \#1 \$post_id of function get_post_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/templates/wps-membership-details-tab.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/templates/wps-membership-details-tab.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/templates/wps-membership-details-tab.php
+
+		-
+			message: '#^Parameter \#2 \$post of function get_the_date expects int\|WP_Post\|null, string given\.$#'
+			identifier: argument.type
+			count: 3
+			path: public/partials/templates/wps-membership-details-tab.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_membership_get_meta_data expects string, true given\.$#'
+			identifier: argument.type
+			count: 15
+			path: public/partials/templates/wps-membership-details-tab.php
+
+		-
+			message: '#^Variable \$instance might not be defined\.$#'
+			identifier: variable.undefined
+			count: 7
+			path: public/partials/templates/wps-membership-details-tab.php
+
+		-
+			message: '#^Variable \$membership_plan in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: public/partials/templates/wps-membership-details-tab.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: shortcode-widget/class-wps-membership-shortcode-widget-loader.php
+
+		-
+			message: '#^Method WPS_Membership_Shortcode_Widget_Loader\:\:get_instance\(\) has invalid return type Widget\.$#'
+			identifier: class.notFound
+			count: 1
+			path: shortcode-widget/class-wps-membership-shortcode-widget-loader.php
+
+		-
+			message: '#^Method WPS_Membership_Shortcode_Widget_Loader\:\:get_instance\(\) should return Widget but returns stdClass\|WPS_Membership_Shortcode_Widget_Loader\.$#'
+			identifier: return.type
+			count: 1
+			path: shortcode-widget/class-wps-membership-shortcode-widget-loader.php
+
+		-
+			message: '#^PHPDoc tag @var for constant WPS_Membership_Shortcode_Widget_Loader\:\:COMPATIBLE_BUILDERS with type stdClass is incompatible with value array\{''elementor/elementor\.php''\: ''Elementor''\}\.$#'
+			identifier: classConstant.phpDocType
+			count: 1
+			path: shortcode-widget/class-wps-membership-shortcode-widget-loader.php
+
+		-
+			message: '#^Property WPS_Membership_Shortcode_Widget_Loader\:\:\$active_builders \(stdClass\) in empty\(\) is not falsy\.$#'
+			identifier: empty.property
+			count: 1
+			path: shortcode-widget/class-wps-membership-shortcode-widget-loader.php
+
+		-
+			message: '#^Static property WPS_Membership_Shortcode_Widget_Loader\:\:\$instance \(stdClass\) does not accept WPS_Membership_Shortcode_Widget_Loader\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: shortcode-widget/class-wps-membership-shortcode-widget-loader.php
+
+		-
+			message: '#^Variable \$loader_file might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: shortcode-widget/class-wps-membership-shortcode-widget-loader.php
+
+		-
+			message: '#^Constant ELEMENTOR_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: shortcode-widget/elementor/class-elementor-widget-loader.php
+
+		-
+			message: '#^Call to static method instance\(\) on an unknown class Elementor\\Plugin\.$#'
+			identifier: class.notFound
+			count: 7
+			path: shortcode-widget/elementor/elementor-widget/widgets/class-elementor-widget.php
+
+		-
+			message: '#^Constant MEMBERSHIP_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 7
+			path: shortcode-widget/elementor/elementor-widget/widgets/class-elementor-widget.php
+
+		-
+			message: '#^Method ElementorUpsellWidgets\\Elementor_Widget\:\:instance\(\) has invalid return type ElementorUpsellWidgets\\Plugin\.$#'
+			identifier: class.notFound
+			count: 1
+			path: shortcode-widget/elementor/elementor-widget/widgets/class-elementor-widget.php
+
+		-
+			message: '#^Property ElementorUpsellWidgets\\Elementor_Widget\:\:\$instance has unknown class ElementorUpsellWidgets\\Plugin as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: shortcode-widget/elementor/elementor-widget/widgets/class-elementor-widget.php
+
+		-
+			message: '#^Static property ElementorUpsellWidgets\\Elementor_Widget\:\:\$instance \(ElementorUpsellWidgets\\Plugin\) does not accept ElementorUpsellWidgets\\Elementor_Widget\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: shortcode-widget/elementor/elementor-widget/widgets/class-elementor-widget.php
