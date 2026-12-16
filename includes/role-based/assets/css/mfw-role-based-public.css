@@ -517,32 +517,38 @@
 /* Member discount on shop/product price displays: muted struck-through original, bold
    discounted price, then a soft green pill — see Mfw_Role_Based_Pricing::price_html(). */
 .mfw-role-member-price {
-	display: inline-flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 6px 10px;
+	/* Override these from the theme or Appearance → Customize → Additional CSS. */
+	--mfw-member-price-old: #8bb174;
+	--mfw-member-price-new: #5b8c1f;
+	--mfw-member-badge-bg: #e8f5e4;
+	--mfw-member-badge-text: #2e7d32;
+	/* Plain inline flow (not flex) so the row follows the theme's own text-align:
+	   centred in shop loops, left on single product pages. */
+	display: inline;
 }
 
 .mfw-role-member-price del {
-	color: #8bb174;
+	margin-right: 6px;
+	color: var(--mfw-member-price-old);
 	opacity: 1;
 	font-weight: 400;
 }
 
 .mfw-role-member-price ins {
-	color: #5b8c1f;
+	color: var(--mfw-member-price-new);
 	font-weight: 700;
 	text-decoration: none;
 	background: none;
 }
 
 .mfw-role-membership-discount-badge {
-	display: inline-flex;
-	align-items: center;
+	display: inline-block;
+	vertical-align: middle;
+	margin: 4px 0 4px 8px;
 	padding: 3px 10px;
 	border-radius: 999px;
-	background: #e8f5e4;
-	color: #2e7d32;
+	background: var(--mfw-member-badge-bg, #e8f5e4);
+	color: var(--mfw-member-badge-text, #2e7d32);
 	font-size: 12px;
 	font-weight: 600;
 	line-height: 1.5;
