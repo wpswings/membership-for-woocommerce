@@ -1,21 +1,24 @@
-.mfw-feature-layout { display: flex; gap: 24px; align-items: flex-start; margin-top: 16px; }
-.mfw-feature-nav { flex: 0 0 230px; margin: 0; background: #fff; border: 1px solid #dcdcde; border-radius: 6px; padding: 6px 0; }
-.mfw-feature-nav li { margin: 0; }
-.mfw-feature-nav a { display: block; padding: 9px 16px; text-decoration: none; color: #1d2327; border-left: 3px solid transparent; }
-.mfw-feature-nav a:hover { background: #f6f7f7; }
-.mfw-feature-nav a.is-active { border-left-color: #2271b1; background: #f0f6fc; font-weight: 600; }
-.mfw-feature-panel { flex: 1 1 auto; min-width: 0; background: #fff; border: 1px solid #dcdcde; border-radius: 6px; padding: 8px 24px 24px; }
+/* Layout comes from the Membership For WooCommerce dashboard shell (mfw-redesign-*); its colour
+   variables are scoped to that page's body class, so define the same ones here. */
+.mfw-feature-wrap.mfw-redesign-shell { --mfw-bg: #f5f4fb; --mfw-panel: #fff; --mfw-panel-soft: #fbfbff; --mfw-border: #e8e4f2; --mfw-row-border: #ece8f5; --mfw-text: #201a45; --mfw-muted: #8c86a4; --mfw-accent: #f1a640; --mfw-dark: #09090f; margin-right: 20px; }
+body[class*="mfw-membership-features"] #wpbody-content { background: #f5f4fb; }
+.mfw-feature-wrap .mfw-feature-mode { margin: 12px 0; }
+.mfw-feature-wrap .mfw-feature-panel { min-width: 0; }
+.mfw-feature-wrap .mfw-feature-panel .form-table th { width: 240px; }
 .mfw-feature-heading { margin: 12px 0 0; font-size: 14px; border-bottom: 1px solid #f0f0f1; padding-bottom: 6px; }
 .mfw-feature-per-plan td, .mfw-feature-per-plan th { vertical-align: middle; }
 .mfw-feature-per-plan input[type="text"] { width: 100%; max-width: 180px; }
 .mfw-feature-multiselect { min-width: 260px; min-height: 90px; }
-.mfw-feature-switch { position: relative; display: inline-block; width: 40px; height: 22px; }
+/* Toggles: same orange switch as the plugin settings (white track, grey → orange thumb, on/off text). */
+.mfw-feature-switch { position: relative; display: inline-block; width: 58px; height: 32px; margin-right: 40px; vertical-align: middle; }
 .mfw-feature-switch input { opacity: 0; width: 0; height: 0; }
-.mfw-feature-switch span { position: absolute; cursor: pointer; inset: 0; background: #c3c4c7; border-radius: 22px; transition: .2s; }
-.mfw-feature-switch span:before { content: ""; position: absolute; height: 16px; width: 16px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .2s; }
-.mfw-feature-switch input:checked + span { background: #2271b1; }
-.mfw-feature-switch input:checked + span:before { transform: translateX(18px); }
-.mfw-feature-switch input:focus-visible + span { outline: 2px solid #2271b1; outline-offset: 2px; }
+.mfw-feature-switch span { position: absolute; cursor: pointer; inset: 0; box-sizing: border-box; background: #fff; border: 2px solid #b8c2d1; border-radius: 999px; transition: .2s; }
+.mfw-feature-switch span:before { content: ""; position: absolute; height: 24px; width: 24px; left: 2px; top: 2px; background: #8f9db2; border-radius: 50%; transition: .2s; }
+.mfw-feature-switch span:after { content: "off"; position: absolute; left: 66px; top: 50%; transform: translateY(-50%); color: #9aa6bc; font-size: 12px; font-weight: 700; line-height: 1; }
+.mfw-feature-switch input:checked + span { border-color: #f39b02; }
+.mfw-feature-switch input:checked + span:before { background: #f39b02; transform: translateX(26px); }
+.mfw-feature-switch input:checked + span:after { content: "on"; color: #f3a43c; }
+.mfw-feature-switch input:focus-visible + span { outline: 2px solid #f39b02; outline-offset: 2px; }
 .mfw-feature-stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
 .mfw-feature-stat { background: #f6f7f7; border-radius: 6px; padding: 12px 16px; min-width: 140px; }
 .mfw-feature-stat strong { display: block; font-size: 22px; line-height: 1.3; }
