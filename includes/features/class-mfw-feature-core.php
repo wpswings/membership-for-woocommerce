@@ -301,7 +301,10 @@ class Mfw_Feature_Core {
 				return array_values( array_filter( array_map( 'sanitize_text_field', $lines ), 'strlen' ) );
 
 			case 'per_plan':
-				$out = array();
+				// Keep rows of plans that are not listed right now (e.g. the other membership mode's
+				// plans/levels), so switching modes and saving does not wipe their settings.
+				$out = empty( $field['id'] ) ? array() : get_option( $field['id'], array() );
+				$out = is_array( $out ) ? $out : array();
 				foreach ( Mfw_Feature_Helper::get_plan_options() as $plan_key => $plan_name ) {
 					$row = isset( $raw[ $plan_key ] ) && is_array( $raw[ $plan_key ] ) ? $raw[ $plan_key ] : array();
 					foreach ( $field['subfields'] as $sub ) {
