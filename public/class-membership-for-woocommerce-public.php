@@ -5275,6 +5275,16 @@ class Membership_For_Woocommerce_Public {
 				$classes[] = 'wps_mfw_account_page_parent_wrapper';
 			}
 		}
+
+		// Membership plans page: the selected template's styles are scoped to these body classes.
+		// The template prints them on its own <body>, but when the theme header is shown the
+		// theme's <body> comes first, so add them here as well.
+		if ( ! empty( $GLOBALS['template'] ) && 'wps-membership-template.php' === basename( (string) $GLOBALS['template'] ) ) {
+			$wps_mfw_template = sanitize_html_class( (string) get_option( 'wps_membership_plan_page_temp', '' ) );
+			$classes[]        = 'wps_mfw_template_layout_page';
+			$classes[]        = 'wps_mfw_template_v4_page';
+			$classes[]        = 'wps_mfw_selected_' . ( $wps_mfw_template ? $wps_mfw_template : 'default' );
+		}
 		return $classes;
 	}
 
