@@ -12,9 +12,20 @@
 defined( 'ABSPATH' ) || exit;
 
 $mfw_section = isset( $sections[ $current ] ) ? $sections[ $current ] : array();
+// Same chrome as the Membership For WooCommerce settings: status strip, tabs (6 + "More"), hero, help sidebar.
+$mfw_visible_tabs = array_slice( $sections, 0, 6, true );
+$mfw_more_tabs    = array_slice( $sections, 6, null, true );
+$mfw_more_active  = isset( $mfw_more_tabs[ $current ] );
+$mfw_sidebar      = MEMBERSHIP_FOR_WOOCOMMERCE_DIR_PATH . 'admin/partials/membership-for-woocommerce-admin-sidebar.php';
+$mfw_pro_active   = function_exists( 'check_membership_pro_plugin_is_active' ) && check_membership_pro_plugin_is_active();
 ?>
-<div class="wrap mfw-feature-wrap">
-	<h1><?php esc_html_e( 'Membership Features', 'membership-for-woocommerce' ); ?></h1>
+<div class="wrap mfw-feature-wrap mfw-redesign-shell">
+	<h1 class="screen-reader-text"><?php esc_html_e( 'Membership Features', 'membership-for-woocommerce' ); ?></h1>
+	<div class="mfw-redesign-shell__status-strip">
+		<span class="mfw-redesign-shell__status-badge"><?php echo $mfw_pro_active ? esc_html__( 'PRO ACTIVE', 'membership-for-woocommerce' ) : esc_html__( 'LITE ACTIVE', 'membership-for-woocommerce' ); ?></span>
+		<span class="mfw-redesign-shell__status-text"><?php echo $mfw_pro_active ? esc_html__( 'Membership For WooCommerce Pro', 'membership-for-woocommerce' ) : esc_html__( 'Membership For WooCommerce', 'membership-for-woocommerce' ); ?> &middot; <?php esc_html_e( 'Membership Features', 'membership-for-woocommerce' ); ?></span>
+		<span class="mfw-redesign-shell__status-version"><?php echo esc_html( 'v' . MEMBERSHIP_FOR_WOOCOMMERCE_VERSION ); ?></span>
+	</div>
 	<p class="mfw-feature-mode">
 		<?php
 		printf(
@@ -29,22 +40,41 @@ $mfw_section = isset( $sections[ $current ] ) ? $sections[ $current ] : array();
 		<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Settings saved.', 'membership-for-woocommerce' ); ?></p></div>
 	<?php endif; ?>
 
-	<div class="mfw-feature-layout">
-		<ul class="mfw-feature-nav">
-			<?php foreach ( $sections as $mfw_section_id => $mfw_section_item ) : ?>
-				<li>
-					<a href="<?php echo esc_url( Mfw_Feature_Core::page_url( $mfw_section_id ) ); ?>" class="<?php echo esc_attr( $mfw_section_id === $current ? 'is-active' : '' ); ?>">
-						<?php echo esc_html( $mfw_section_item['title'] ); ?>
-					</a>
-				</li>
-			<?php endforeach; ?>
-		</ul>
+	<main class="wps-main wps-bg-white wps-r-8 mfw-redesign-main mfw-feature-layout">
+		<div class="mfw-redesign-main__tabs-wrap">
+			<nav class="wps-navbar mfw-redesign-main__navbar mfw-feature-nav" aria-label="<?php esc_attr_e( 'Membership features', 'membership-for-woocommerce' ); ?>">
+				<ul class="wps-navbar__items">
+					<?php foreach ( $mfw_visible_tabs as $mfw_section_id => $mfw_section_item ) : ?>
+						<li><a href="<?php echo esc_url( Mfw_Feature_Core::page_url( $mfw_section_id ) ); ?>" class="<?php echo esc_attr( 'wps-link' . ( $mfw_section_id === $current ? ' active is-active' : '' ) ); ?>"><?php echo esc_html( $mfw_section_item['title'] ); ?></a></li>
+					<?php endforeach; ?>
+					<?php if ( $mfw_more_tabs ) : ?>
+						<li class="mfw-redesign-main__more <?php echo esc_attr( $mfw_more_active ? 'active' : '' ); ?>">
+							<button type="button" class="wps-link mfw-redesign-main__more-toggle <?php echo esc_attr( $mfw_more_active ? 'active' : '' ); ?>" aria-expanded="false"><?php esc_html_e( 'More', 'membership-for-woocommerce' ); ?></button>
+							<ul class="mfw-redesign-main__more-menu">
+								<?php foreach ( $mfw_more_tabs as $mfw_section_id => $mfw_section_item ) : ?>
+									<li><a href="<?php echo esc_url( Mfw_Feature_Core::page_url( $mfw_section_id ) ); ?>" class="<?php echo esc_attr( 'wps-link' . ( $mfw_section_id === $current ? ' active is-active' : '' ) ); ?>"><?php echo esc_html( $mfw_section_item['title'] ); ?></a></li>
+								<?php endforeach; ?>
+							</ul>
+						</li>
+					<?php endif; ?>
+				</ul>
+			</nav>
+		</div>
 
-		<div class="mfw-feature-panel">
-			<h2><?php echo esc_html( isset( $mfw_section['title'] ) ? $mfw_section['title'] : '' ); ?></h2>
-			<?php if ( ! empty( $mfw_section['description'] ) ) : ?>
-				<p class="description"><?php echo esc_html( $mfw_section['description'] ); ?></p>
-			<?php endif; ?>
+		<section class="wps-section mfw-redesign-main__section">
+		<div class="mfw-redesign-main__content-wrap">
+		<div class="mfw-redesign-main__content-col">
+		<div class="mfw-redesign-main__hero">
+			<div class="mfw-redesign-main__hero-copy">
+				<p class="mfw-redesign-main__hero-eyebrow"><?php esc_html_e( 'Features', 'membership-for-woocommerce' ); ?></p>
+				<h2 class="mfw-redesign-main__hero-title"><?php echo esc_html( isset( $mfw_section['title'] ) ? $mfw_section['title'] : '' ); ?></h2>
+				<?php if ( ! empty( $mfw_section['description'] ) ) : ?>
+					<p class="mfw-redesign-main__hero-description"><?php echo esc_html( $mfw_section['description'] ); ?></p>
+				<?php endif; ?>
+			</div>
+		</div>
+
+		<div class="mfw-feature-panel mfw-redesign-main__tab-content">
 
 			<?php if ( ! empty( $mfw_section['fields'] ) && ( ! isset( $mfw_section['form'] ) || false !== $mfw_section['form'] ) ) : ?>
 				<form method="post" action="">
@@ -118,5 +148,18 @@ $mfw_section = isset( $sections[ $current ] ) ? $sections[ $current ] : array();
 			}
 			?>
 		</div>
-	</div>
+		</div>
+		<?php
+		if ( $mfw_sidebar && file_exists( $mfw_sidebar ) ) {
+			require $mfw_sidebar;
+		}
+		?>
+		</div>
+		</section>
+	</main>
 </div>
+<?php
+if ( class_exists( 'Membership_For_Woocommerce_Talk_To_Expert_Form' ) ) {
+	Membership_For_Woocommerce_Talk_To_Expert_Form::wps_mfw_render_modal();
+}
+?>

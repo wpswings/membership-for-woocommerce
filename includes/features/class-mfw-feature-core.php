@@ -195,7 +195,24 @@ class Mfw_Feature_Core {
 		}
 
 		$url = plugin_dir_url( __FILE__ ) . 'assets/';
-		wp_enqueue_style( 'mfw-feature-admin', $url . 'feature-admin.css', array(), self::DB_VERSION );
+		$org = MEMBERSHIP_FOR_WOOCOMMERCE_DIR_URL . 'admin/css/';
+		// Same dashboard chrome as the Membership For WooCommerce settings (status strip, tabs, hero, help sidebar).
+		wp_enqueue_style( 'wps-admin-shared-css', $org . 'wps-admin.min.css', array(), MEMBERSHIP_FOR_WOOCOMMERCE_VERSION );
+		wp_enqueue_style( 'membership-for-woocommerce-admin-redesign', $org . 'membership-for-woocommerce-redesign.css', array( 'wps-admin-shared-css' ), MEMBERSHIP_FOR_WOOCOMMERCE_VERSION );
+		wp_enqueue_style( 'membership-for-woocommerce-talk-to-expert', $org . 'membership-for-woocommerce-talk-to-expert.css', array( 'membership-for-woocommerce-admin-redesign' ), MEMBERSHIP_FOR_WOOCOMMERCE_VERSION );
+		if ( class_exists( 'Membership_For_Woocommerce_Talk_To_Expert_Form' ) ) {
+			wp_enqueue_script( 'membership-for-woocommerce-talk-to-expert', MEMBERSHIP_FOR_WOOCOMMERCE_DIR_URL . 'admin/js/membership-for-woocommerce-talk-to-expert.js', array( 'jquery' ), MEMBERSHIP_FOR_WOOCOMMERCE_VERSION, false );
+			wp_localize_script(
+				'membership-for-woocommerce-talk-to-expert',
+				'mfw_admin_param',
+				array(
+					'ajaxurl'           => admin_url( 'admin-ajax.php' ),
+					'mfw_expert_action' => Membership_For_Woocommerce_Talk_To_Expert_Form::AJAX_ACTION,
+					'mfw_expert_nonce'  => wp_create_nonce( Membership_For_Woocommerce_Talk_To_Expert_Form::NONCE_ACTION ),
+				)
+			);
+		}
+		wp_enqueue_style( 'mfw-feature-admin', $url . 'feature-admin.css', array( 'membership-for-woocommerce-admin-redesign' ), self::DB_VERSION );
 		wp_enqueue_style( 'wp-color-picker' );
 		wp_enqueue_script( 'mfw-feature-admin', $url . 'feature-admin.js', array( 'jquery', 'wp-color-picker' ), self::DB_VERSION, true );
 	}
