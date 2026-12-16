@@ -86,7 +86,7 @@ class Mfw_Role_Based_Pricing {
 			wc_get_price_to_display( $product, array( 'price' => $discounted_price ) )
 		);
 
-		return $html . self::discount_badge( $discount );
+		return self::wrap_member_price( $html, $discount );
 	}
 
 	/**
@@ -135,7 +135,21 @@ class Mfw_Role_Based_Pricing {
 
 		$html = '<del aria-hidden="true">' . $original_html . '</del> <ins>' . $discounted_html . '</ins>';
 
-		return $html . self::discount_badge( $best );
+		return self::wrap_member_price( $html, $best );
+	}
+
+	/**
+	 * Wraps the struck-through/discounted price pair and the badge in one container so the
+	 * stylesheet can lay them out as a single row (prices + pill) without touching theme
+	 * price markup on products we don't discount.
+	 *
+	 * @since 3.5.0
+	 * @param string $price_html Price pair HTML (<del>…</del> <ins>…</ins>).
+	 * @param float  $discount   Discount percent.
+	 * @return string
+	 */
+	private static function wrap_member_price( $price_html, $discount ) {
+		return '<span class="mfw-role-member-price">' . $price_html . ' ' . self::discount_badge( $discount ) . '</span>';
 	}
 
 	/**

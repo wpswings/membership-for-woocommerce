@@ -513,3 +513,39 @@
 .mfw-role-auth-panel[hidden] {
 	display: none !important;
 }
+
+/* Member discount on shop/product price displays: muted struck-through original, bold
+   discounted price, then a soft green pill — see Mfw_Role_Based_Pricing::price_html(). */
+.mfw-role-member-price {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+}
+
+.mfw-role-member-price del {
+	color: #8bb174;
+	opacity: 1;
+	font-weight: 400;
+}
+
+.mfw-role-member-price ins {
+	color: #5b8c1f;
+	font-weight: 700;
+	text-decoration: none;
+	background: none;
+}
+
+.mfw-role-membership-discount-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px 10px;
+	border-radius: 999px;
+	background: #e8f5e4;
+	color: #2e7d32;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.5;
+	white-space: nowrap;
+	letter-spacing: 0.01em;
+}
