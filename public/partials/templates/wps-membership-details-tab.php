@@ -591,6 +591,15 @@ if ( isset( $_GET['membership'] ) ) {
 											echo '<div><button class="button memberhip-cancel-button" data-membership_id="' . esc_html( $membership_id ) . '" >' . esc_html__( 'Cancel', 'membership-for-woocommerce' ) . '</button></div>';
 										}
 
+										/**
+										 * Fires in the actions cell of a membership row (e.g. the Renew button).
+										 *
+										 * @since 3.2.0
+										 * @param int    $membership_id     Member post id.
+										 * @param string $membership_status Member status.
+										 */
+										do_action( 'wps_msfw_membership_tab_actions', $membership_id, $membership_status );
+
 										?>
 									<?php endif; ?>
 								</td>

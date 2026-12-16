@@ -5648,6 +5648,18 @@ class Membership_For_Woocommerce_Public {
 					continue;
 				}
 
+				/**
+				 * Filters whether the same plan may be bought again while this membership is
+				 * active (e.g. to renew it near its expiry).
+				 *
+				 * @since 3.2.0
+				 * @param bool $allow         Allow the purchase.
+				 * @param int  $membership_id Existing membership of the same plan.
+				 */
+				if ( apply_filters( 'wps_msfw_allow_duplicate_membership_purchase', false, $membership_id ) ) {
+					continue;
+				}
+
 				// Compare current plan with what's in the cart.
 				if ( isset( $plan['post_title'] ) && $plan['post_title'] === $cart_item['plan_title'] ) {
 
@@ -5718,6 +5730,11 @@ class Membership_For_Woocommerce_Public {
 				$status = strtolower( wps_membership_get_meta_data( $membership_id, 'member_status', true ) );
 
 				if ( empty( $plan ) || 'complete' !== $status ) {
+					continue;
+				}
+
+				/** This filter is documented in wps_msfw_block_duplicate_membership_in_cart(). */
+				if ( apply_filters( 'wps_msfw_allow_duplicate_membership_purchase', false, $membership_id ) ) {
 					continue;
 				}
 

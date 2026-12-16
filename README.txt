@@ -461,6 +461,7 @@ Please visit the [**WP Swings Knowledgebase**](https://support.wpswings.com/word
 == Changelog ==
 
 = 3.2.0 - Unreleased =
+* New : Renew membership — Renew button in My Account and a renew link for emails for non-subscription memberships from the expiry-reminder window or after expiry; buying the same plan again now extends the existing membership (remaining days carried over) instead of being blocked or creating a duplicate; reverted if the renewal order is cancelled or refunded.
 * New : Pause / Freeze Membership — members pause instead of cancelling; expiry shifts by the paused days, auto-resume, admin pause/resume, paused/resuming-soon/resumed emails (Purchase & Role modes).
 * New : Cancellation survey + retention offer — reason survey before cancelling, per-reason save offer (coupon or pause instead), cancel reasons report with CSV export (Purchase & Role modes).
 * New : Member badges on product reviews and post comments — per plan/level label, color and icon, highest level wins, classic and block themes (Purchase & Role modes).

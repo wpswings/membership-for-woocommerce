@@ -1499,6 +1499,16 @@ class Membership_For_Woocommerce_Admin {
 					?>
 					<span class="wps-member-status-cancelled" ><?php esc_html_e( 'expired', 'membership-for-woocommerce' ); ?></span>
 					<?php
+				} elseif ( 'renewed' === $withdrawal_status ) {
+					$renewed_of = absint( get_post_meta( $post_id, 'mfw_renewal_of', true ) );
+					?>
+					<span class="wps-member-status-complete" title="<?php esc_attr_e( 'This purchase renewed an existing membership, which was extended instead.', 'membership-for-woocommerce' ); ?>">
+						<?php
+						/* translators: %d: renewed membership id */
+						echo esc_html( $renewed_of ? sprintf( __( 'renewed #%d', 'membership-for-woocommerce' ), $renewed_of ) : __( 'renewed', 'membership-for-woocommerce' ) );
+						?>
+					</span>
+					<?php
 				} else {
 					?>
 					<form action="" method="POST">
