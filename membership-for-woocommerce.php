@@ -244,6 +244,9 @@ if ( true === $wps_membership_plugin_activation['status'] ) {
 	wps_msfw_run_membership_for_woocommerce();
 	add_action( 'admin_enqueue_scripts', 'mfw_admin_enqueue_styles' );
 
+	require_once plugin_dir_path( __FILE__ ) . 'includes/class-mfw-pro-cta.php';
+	Mfw_Pro_Cta::init();
+
 	// Feature modules (pause, badges, win-back, ...). Each lives in includes/features/<slug>/.
 	require_once plugin_dir_path( __FILE__ ) . 'includes/features/class-mfw-feature-core.php';
 	Mfw_Feature_Core::init();
@@ -323,7 +326,9 @@ if ( true === $wps_membership_plugin_activation['status'] ) {
 		$my_link = array(
 			'<a href="' . admin_url( 'admin.php?page=membership_for_woocommerce_menu' ) . '">' . __( 'Settings', 'membership-for-woocommerce' ) . '</a>',
 		);
-		$mfw_plugins = get_plugins();
+		if ( Mfw_Pro_Cta::should_show() ) {
+			$my_link['goPro'] = '<a class="wps-wpr-go-pro" target="_blank" rel="noopener noreferrer" href="' . esc_url( Mfw_Pro_Cta::url( 'plugins-page' ) ) . '">' . esc_html__( 'Go Pro', 'membership-for-woocommerce' ) . '</a>';
+		}
 		return array_merge( $my_link, $links );
 	}
 

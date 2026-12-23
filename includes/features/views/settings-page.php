@@ -13,8 +13,10 @@ defined( 'ABSPATH' ) || exit;
 
 $mfw_section = isset( $sections[ $current ] ) ? $sections[ $current ] : array();
 // Same chrome as the Membership For WooCommerce settings: status strip, tabs (6 + "More"), hero, help sidebar.
-$mfw_visible_tabs = array_slice( $sections, 0, 6, true );
-$mfw_more_tabs    = array_slice( $sections, 6, null, true );
+$mfw_pro_tab      = isset( $sections[ Mfw_Pro_Cta::SECTION ] ) ? $sections[ Mfw_Pro_Cta::SECTION ] : array();
+$mfw_tabs         = array_diff_key( $sections, array( Mfw_Pro_Cta::SECTION => true ) );
+$mfw_visible_tabs = array_slice( $mfw_tabs, 0, 6, true );
+$mfw_more_tabs    = array_slice( $mfw_tabs, 6, null, true );
 $mfw_more_active  = isset( $mfw_more_tabs[ $current ] );
 $mfw_sidebar      = MEMBERSHIP_FOR_WOOCOMMERCE_DIR_PATH . 'admin/partials/membership-for-woocommerce-admin-sidebar.php';
 $mfw_pro_active   = function_exists( 'check_membership_pro_plugin_is_active' ) && check_membership_pro_plugin_is_active();
@@ -25,6 +27,7 @@ $mfw_pro_active   = function_exists( 'check_membership_pro_plugin_is_active' ) &
 		<span class="mfw-redesign-shell__status-badge"><?php echo $mfw_pro_active ? esc_html__( 'PRO ACTIVE', 'membership-for-woocommerce' ) : esc_html__( 'LITE ACTIVE', 'membership-for-woocommerce' ); ?></span>
 		<span class="mfw-redesign-shell__status-text"><?php echo $mfw_pro_active ? esc_html__( 'Membership For WooCommerce Pro', 'membership-for-woocommerce' ) : esc_html__( 'Membership For WooCommerce', 'membership-for-woocommerce' ); ?> &middot; <?php esc_html_e( 'Membership Features', 'membership-for-woocommerce' ); ?></span>
 		<span class="mfw-redesign-shell__status-version"><?php echo esc_html( 'v' . MEMBERSHIP_FOR_WOOCOMMERCE_VERSION ); ?></span>
+		<?php Mfw_Pro_Cta::render_strip_button(); ?>
 	</div>
 	<p class="mfw-feature-mode">
 		<?php
@@ -56,6 +59,9 @@ $mfw_pro_active   = function_exists( 'check_membership_pro_plugin_is_active' ) &
 								<?php endforeach; ?>
 							</ul>
 						</li>
+					<?php endif; ?>
+					<?php if ( $mfw_pro_tab ) : // Always visible, never inside "More". ?>
+						<li><a href="<?php echo esc_url( Mfw_Feature_Core::page_url( Mfw_Pro_Cta::SECTION ) ); ?>" class="<?php echo esc_attr( 'wps-link' . ( Mfw_Pro_Cta::SECTION === $current ? ' active is-active' : '' ) ); ?>"><?php echo esc_html( $mfw_pro_tab['title'] ); ?></a></li>
 					<?php endif; ?>
 				</ul>
 			</nav>

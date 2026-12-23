@@ -130,6 +130,7 @@ $mfw_more_tab_active   = ! empty( $mfw_more_tabs ) && array_key_exists( $mfw_act
 		<span class="mfw-redesign-shell__status-badge"><?php echo esc_html( $mfw_status_badge ); ?></span>
 		<span class="mfw-redesign-shell__status-text"><?php echo esc_html( $mfw_status_plugin_label ); ?></span>
 		<span class="mfw-redesign-shell__status-version"><?php echo esc_html( $mfw_status_version_label ); ?></span>
+		<?php Mfw_Pro_Cta::render_strip_button(); ?>
 	</div>
 
 	<?php
