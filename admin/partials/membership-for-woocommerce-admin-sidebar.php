@@ -45,6 +45,7 @@ $mfw_marketing_rows = array(
 );
 ?>
 				<aside class="mfw-redesign-main__sidebar">
+					<?php Mfw_Pro_Cta::render_sidebar_card(); ?>
 					<div class="mfw-redesign-main__sidebar-card">
 						<h3><?php esc_html_e( 'Need help with this plugin?', 'membership-for-woocommerce' ); ?></h3>
 						<a href="<?php echo esc_url( $mfw_video_url ); ?>" target="_blank"><?php esc_html_e( 'Watch Video', 'membership-for-woocommerce' ); ?></a>

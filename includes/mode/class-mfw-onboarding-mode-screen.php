@@ -103,6 +103,7 @@ class Mfw_Onboarding_Mode_Screen {
 				<span class="mfw-redesign-shell__status-badge"><?php echo $mfw_pro_is_active ? esc_html__( 'PRO ACTIVE', 'membership-for-woocommerce' ) : esc_html__( 'LITE ACTIVE', 'membership-for-woocommerce' ); ?></span>
 				<span class="mfw-redesign-shell__status-text"><?php echo $mfw_pro_is_active ? esc_html__( 'Membership For WooCommerce Pro', 'membership-for-woocommerce' ) : esc_html__( 'Membership For WooCommerce', 'membership-for-woocommerce' ); ?> &middot; <?php esc_html_e( 'Membership Mode', 'membership-for-woocommerce' ); ?></span>
 				<span class="mfw-redesign-shell__status-version"><?php echo esc_html( 'v' . MEMBERSHIP_FOR_WOOCOMMERCE_VERSION ); ?></span>
+				<?php Mfw_Pro_Cta::render_strip_button(); ?>
 			</div>
 
 			<main class="wps-main wps-bg-white wps-r-8 mfw-redesign-main">
