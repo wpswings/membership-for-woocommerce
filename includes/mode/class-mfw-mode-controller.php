@@ -125,6 +125,17 @@ class Mfw_Mode_Controller {
 	}
 
 	/**
+	 * URL of the settings page for the active mode. The purchase settings page is removed
+	 * from the menu in role mode, so linking to it there ends in a 404.
+	 *
+	 * @since 3.2.0
+	 * @return string
+	 */
+	public static function get_settings_url() {
+		return admin_url( 'admin.php?page=' . ( self::is_role_mode() ? Mfw_Role_Based_Admin::PAGE_SLUG : Mfw_Admin_Menu_Visibility::PURCHASE_SETTINGS_SLUG ) );
+	}
+
+	/**
 	 * Whether the admin has ever explicitly chosen a mode (activation wizard or settings).
 	 *
 	 * @since 3.1.3
