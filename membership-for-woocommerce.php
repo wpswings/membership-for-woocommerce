@@ -321,7 +321,7 @@ if ( true === $wps_membership_plugin_activation['status'] ) {
 	 */
 	function membership_for_woocommerce_settings_link( $links ) {
 		$my_link = array(
-			'<a href="' . admin_url( 'admin.php?page=membership_for_woocommerce_menu' ) . '">' . __( 'Settings', 'membership-for-woocommerce' ) . '</a>',
+			'<a href="' . esc_url( Mfw_Mode_Controller::get_settings_url() ) . '">' . __( 'Settings', 'membership-for-woocommerce' ) . '</a>',
 		);
 		$mfw_plugins = get_plugins();
 		return array_merge( $my_link, $links );
@@ -653,8 +653,7 @@ if ( true === $wps_membership_plugin_activation['status'] ) {
 		 */
 		function membership_for_woocommerce_redirect_on_settings( $plugin ) {
 			if ( plugin_basename( __FILE__ ) === $plugin ) {
-				$general_settings_url = admin_url( 'admin.php?page=membership_for_woocommerce_menu' );
-				wp_safe_redirect( esc_url( $general_settings_url ) );
+				wp_safe_redirect( Mfw_Mode_Controller::get_settings_url() );
 				exit();
 			}
 		}
