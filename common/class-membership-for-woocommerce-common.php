@@ -962,32 +962,59 @@ class Membership_For_Woocommerce_Common {
 	 */
 	public function wps_membership_cancel_membership_count() {
 
-		if ( is_user_logged_in() ) {
+		check_ajax_referer( 'wps_common_ajax_nonce', 'security' );
 
-			check_ajax_referer( 'wps_common_ajax_nonce', 'security' );
+		$membership_id = isset( $_POST['membership_id'] ) ? absint( wp_unslash( $_POST['membership_id'] ) ) : 0;
+		$user_id       = get_current_user_id();
 
-			$membership_id = isset( $_POST['membership_id'] ) ? sanitize_text_field( wp_unslash( $_POST['membership_id'] ) ) : '';
-			$user_id       = get_current_user_id();
-			if ( ! empty( $membership_id ) ) {
+		// The nonce is printed for every visitor, so check that this membership belongs to the user and can be cancelled.
+		if ( ! $this->wps_mfw_user_owns_membership( $user_id, $membership_id )
+			|| 'on' !== get_option( 'wps_membership_allow_cancel_membership' )
+			|| 'complete' !== wps_membership_get_meta_data( $membership_id, 'member_status', true ) ) {
 
-				// Update cancelled membership IDs.
-				$cancelled_memberships = get_user_meta( $user_id, 'wps_msfw_cancel_membership_ids', true );
-				$cancelled_memberships = ! empty( $cancelled_memberships ) && is_array( $cancelled_memberships ) ? $cancelled_memberships : array();
-
-				if ( ! in_array( $membership_id, $cancelled_memberships ) ) {
-					$cancelled_memberships[] = $membership_id; // append safely.
-				}
-
-				update_user_meta( $user_id, 'wps_msfw_cancel_membership_ids', $cancelled_memberships );
-				wps_membership_update_meta_data( $membership_id, 'member_status', 'cancelled' );
-				update_user_meta( $user_id, 'is_member', '' );
-				if ( ! empty( wps_membership_get_meta_data( $membership_id - 1, 'wps_subscription_status', true ) ) ) {
-
-					wps_membership_update_meta_data( $membership_id - 1, 'wps_subscription_status', 'cancelled' );
-				}
-			}
+			wp_send_json_error( array( 'message' => esc_html__( 'This membership cannot be cancelled.', 'membership-for-woocommerce' ) ) );
 		}
+
+		// Update cancelled membership IDs.
+		$cancelled_memberships = get_user_meta( $user_id, 'wps_msfw_cancel_membership_ids', true );
+		$cancelled_memberships = ! empty( $cancelled_memberships ) && is_array( $cancelled_memberships ) ? $cancelled_memberships : array();
+
+		if ( ! in_array( $membership_id, array_map( 'absint', $cancelled_memberships ), true ) ) {
+			$cancelled_memberships[] = $membership_id; // append safely.
+		}
+
+		update_user_meta( $user_id, 'wps_msfw_cancel_membership_ids', $cancelled_memberships );
+		wps_membership_update_meta_data( $membership_id, 'member_status', 'cancelled' );
+		update_user_meta( $user_id, 'is_member', '' );
+
+		// Cancel only the subscription linked to the membership's own order. The previous post ID can belong to anyone.
+		$order_id        = wps_membership_get_meta_data( $membership_id, 'member_order_id', true );
+		$subscription_id = $order_id ? wps_membership_get_meta_data( $order_id, 'wps_subscription_id', true ) : '';
+		if ( ! empty( $subscription_id ) ) {
+
+			wps_membership_update_meta_data( $subscription_id, 'wps_subscription_status', 'cancelled' );
+		}
+
+		wp_send_json_success();
 	}
+
+	/**
+	 * Check whether a membership is assigned to the given user.
+	 *
+	 * @param int $user_id       User ID.
+	 * @param int $membership_id Membership post ID.
+	 * @return bool
+	 */
+	private function wps_mfw_user_owns_membership( $user_id, $membership_id ) {
+
+		if ( ! $user_id || ! $membership_id || 'wps_cpt_members' !== get_post_type( $membership_id ) ) {
+			return false;
+		}
+
+		$membership_ids = get_user_meta( $user_id, 'mfw_membership_id', true );
+		return is_array( $membership_ids ) && in_array( (int) $membership_id, array_map( 'absint', $membership_ids ), true );
+	}
+
 
 	/**
 	 * Handle stop notification settings (WhatsApp, SMS, Email) via AJAX.
