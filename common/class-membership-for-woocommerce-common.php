@@ -976,7 +976,7 @@ class Membership_For_Woocommerce_Common {
 
 		update_user_meta( $user_id, 'wps_msfw_cancel_membership_ids', $cancelled_memberships );
 		wps_membership_update_meta_data( $membership_id, 'member_status', 'cancelled' );
-		update_user_meta( $user_id, 'is_member', '' );
+		update_user_meta( $user_id, 'is_member', $this->global_class->wps_mfw_has_other_active_membership( $user_id, $membership_id ) ? 'member' : '' );
 
 		// Cancel only the subscription linked to the membership's own order. The previous post ID can belong to anyone.
 		$order_id        = wps_membership_get_meta_data( $membership_id, 'member_order_id', true );

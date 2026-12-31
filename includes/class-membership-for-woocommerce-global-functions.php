@@ -1422,6 +1422,27 @@ class Membership_For_Woocommerce_Global_Functions {
 	}
 
 	/**
+	 * Check whether a user has an active membership besides the given one.
+	 *
+	 * @param int $user_id       User ID.
+	 * @param int $membership_id Membership to leave out.
+	 * @return bool
+	 */
+	public function wps_mfw_has_other_active_membership( $user_id, $membership_id ) {
+
+		$membership_ids = get_user_meta( $user_id, 'mfw_membership_id', true );
+		if ( ! empty( $membership_ids ) && is_array( $membership_ids ) ) {
+			foreach ( $membership_ids as $id ) {
+
+				if ( absint( $id ) !== absint( $membership_id ) && 'complete' === wps_membership_get_meta_data( $id, 'member_status', true ) ) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	/**
 	 * This function is used to get specific user all assigned membership.
 	 *
 	 * @param  string $user_id user_id.

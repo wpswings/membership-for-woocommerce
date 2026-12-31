@@ -2339,26 +2339,7 @@ class Membership_For_Woocommerce_Admin {
 				$email_status = $customer_email->trigger( $current_assigned_user, $plan_obj, $user_name, $expiry_date, $order_id );
 			}
 
-			$other_member_exists  = false;
-			$wps_membership_posts = get_post_field( 'post_author', $post_id );
-			$memberships          = get_user_meta( $wps_membership_posts, 'mfw_membership_id', true );
-			if ( ! empty( $memberships ) && is_array( $memberships ) ) {
-				foreach ( $memberships as $key => $m_id ) {
-
-					$status = wps_membership_get_meta_data( $m_id, 'member_status', true );
-					if ( 'complete' == $status ) {
-						if ( $m_id == $post_id ) {
-
-							$other_member_exists = false;
-						} else {
-
-							$other_member_exists = true;
-						}
-					}
-				}
-			}
-
-			if ( false == $other_member_exists ) {
+			if ( ! $this->global_class->wps_mfw_has_other_active_membership( $current_assigned_user, $post_id ) ) {
 				update_user_meta( $current_assigned_user, 'is_member', '' );
 			}
 		} else {
@@ -3197,24 +3178,7 @@ class Membership_For_Woocommerce_Admin {
 				$email_status = $customer_email->trigger( $current_assigned_user, $plan_obj, $user_name, $expiry_date, $order_id );
 			}
 
-			$other_member_exists  = false;
-			$wps_membership_posts = get_post_field( 'post_author', $post_id );
-			$memberships          = get_user_meta( $wps_membership_posts, 'mfw_membership_id', true );
-			if ( ! empty( $memberships ) && is_array( $memberships ) ) {
-				foreach ( $memberships as $key => $m_id ) {
-
-					$status = wps_membership_get_meta_data( $m_id, 'member_status', true );
-					if ( 'complete' == $status ) {
-						if ( $m_id == $post_id ) {
-							$other_member_exists = false;
-						} else {
-							$other_member_exists = true;
-						}
-					}
-				}
-			}
-
-			if ( false == $other_member_exists ) {
+			if ( ! $this->global_class->wps_mfw_has_other_active_membership( $current_assigned_user, $post_id ) ) {
 				update_user_meta( $current_assigned_user, 'is_member', '' );
 			}
 		} else {
