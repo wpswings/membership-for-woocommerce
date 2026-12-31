@@ -38,7 +38,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	</div>
 	<tr valign="top">
 		<td scope="row">
-			<input type="hidden" name="wps_send_msg_hidden" value="<?php wp_create_nonce( 'wps_mfw_send_msg_nonce' ); ?>">
+			<input type="hidden" name="wps_send_msg_hidden" value="<?php echo esc_attr( wp_create_nonce( 'wps_mfw_send_msg_nonce' ) ); ?>">
 			<input type="submit" class="button button-primary" 
 			name="wps-mfwp-send-to-all-members"
 			id="wps-mfwp-send-to-all-members"

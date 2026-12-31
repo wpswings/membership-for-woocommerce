@@ -24,12 +24,20 @@ $user        = ! empty( $user_id ) ? $user_id : '';
 $memberships = ! empty( $membership_ids ) ? $membership_ids : array();
 if ( isset( $_GET['membership'] ) ) {
 
+	// Only show memberships assigned to the current user: the details include billing data.
+	if ( ! is_array( $memberships ) || ! in_array( absint( $current_url ), array_map( 'absint', $memberships ), true ) || ! absint( $current_url ) ) {
+		?>
+		<p><?php esc_html_e( 'Membership not found.', 'membership-for-woocommerce' ); ?></p>
+		<?php
+		return;
+	}
+
 	// show membership overall details.
 	?>
 	<div class="wps_msfw__new_layout_billing">
 	<?php
 
-		$membership_id      = ! empty( $_GET['membership'] ) ? sanitize_text_field( wp_unslash( $_GET['membership'] ) ) : '';
+		$membership_id      = absint( $current_url );
 		$membership_data    = get_post_meta( $membership_id );
 		$membership_plan    = wps_membership_get_meta_data( $membership_id, 'plan_obj', true );
 		$membership_billing = wps_membership_get_meta_data( $membership_id, 'billing_details', true );
