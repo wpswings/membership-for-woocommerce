@@ -391,6 +391,7 @@ class Membership_For_Woocommerce {
 		$this->loader->add_action( 'user_register', $mfw_plugin_common, 'wps_membership_sen_email_to_new_registered_user' );
 
 		$this->loader->add_action( 'wp_ajax_wps_membership_cancel_membership_count', $mfw_plugin_common, 'wps_membership_cancel_membership_count' );
+		$this->loader->add_action( 'admin_init', $mfw_plugin_common, 'wps_membership_delete_stored_password' );
 		$this->loader->add_action( 'woocommerce_order_status_changed', $mfw_plugin_common, 'wps_membership_woo_order_status_change_custom', 10, 3 );
 		// ajax to stop notification.
 		$this->loader->add_action( 'wp_ajax_stops_notification', $mfw_plugin_common, 'wps_mfw_stop_notification' );

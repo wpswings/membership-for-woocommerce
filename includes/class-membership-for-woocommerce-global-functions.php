@@ -727,8 +727,7 @@ class Membership_For_Woocommerce_Global_Functions {
 
 					$website   = get_site_url();
 					$user_name = $fields['membership_billing_first_name'] . '-' . wp_rand();
-					$password  = $fields['membership_billing_first_name'] . substr( $fields['membership_billing_phone'], -4, 4 );
-					update_option( 'user_password', $password );
+					$password  = wp_generate_password( 24 );
 					$userdata = array(
 						'user_login'   => $user_name,
 						'user_url'     => $website,
@@ -1652,7 +1651,7 @@ class Membership_For_Woocommerce_Global_Functions {
 	}
 
 	/**
-	 * Send user id and password to new registered user.
+	 * Send the user id and a link to set a password to a new registered user.
 	 *
 	 * @param  int $user_id user_id.
 	 * @return void
@@ -1666,7 +1665,10 @@ class Membership_For_Woocommerce_Global_Functions {
 			$user_login = $user->user_login;
 			// for simplicity, lets assume that user has typed their first and last name when they sign up.
 			$user_full_name = $user->user_firstname . ' ' . $user->user_lastname;
-			$user_password = get_option( 'user_password', true );
+
+			// The password is random and never sent: the customer sets their own through a one-time link.
+			$key          = get_password_reset_key( $user );
+			$password_url = is_wp_error( $key ) ? wp_lostpassword_url() : network_site_url( 'wp-login.php?action=rp&key=' . $key . '&login=' . rawurlencode( $user_login ), 'login' );
 			// Now we are ready to build our welcome email.
 			$to      = $user_email;
 			$subject = 'Hi ' . esc_attr( $user_full_name ) . ', welcome to our site!';
@@ -1674,14 +1676,15 @@ class Membership_For_Woocommerce_Global_Functions {
 					  <h1>Dear ' . esc_attr( $user_full_name ) . ',</h1></br>
 					  <p>Thank you for joining our site. Your account is now active.</p>
 					  <p>Please go ahead and navigate around your account.</p>
-					  <p>Here is your Credentials </p>
 					  <p> User ID - ' . esc_attr( $user_login ) . ' </p>
-					  <p> Password - ' . esc_attr( $user_password ) . ' </p>
+					  <p><a href="' . esc_url( $password_url ) . '">' . esc_html__( 'Set your password', 'membership-for-woocommerce' ) . '</a></p>
+					  <p>' . esc_html__( 'If the link has expired, use "Lost your password?" on the login page.', 'membership-for-woocommerce' ) . '</p>
 			';
 			$headers = array( 'Content-Type: text/html; charset=UTF-8' );
 			wp_mail( $to, $subject, $body, $headers );
 		}
 	}
+
 
 	/**
 	 * This function is used to list all membership.
