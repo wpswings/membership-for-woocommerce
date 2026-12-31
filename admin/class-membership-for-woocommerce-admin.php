@@ -3382,7 +3382,9 @@ class Membership_For_Woocommerce_Admin {
 		if ( isset( $_POST['wps_membership_restriction_button'] ) ) {
 
 			$value_check = isset( $_POST['wps_nonce_name'] ) ? sanitize_text_field( wp_unslash( $_POST['wps_nonce_name'] ) ) : '';
-			wp_verify_nonce( $value_check, 'wps-form-nonce' );
+			if ( ! current_user_can( 'manage_options' ) || ! wp_verify_nonce( $value_check, 'wps-form-nonce' ) ) {
+				return;
+			}
 			foreach ( $results as $key => $value ) {
 
 				$wps_membership_plan_target_ids        = isset( $_POST[ 'wps_membership_plan_target_ids_' . $value ] ) ? map_deep( wp_unslash( $_POST[ 'wps_membership_plan_target_ids_' . $value ] ), 'sanitize_text_field' ) : array();
@@ -3408,7 +3410,9 @@ class Membership_For_Woocommerce_Admin {
 		if ( isset( $_POST['wps_add_member_button'] ) ) {
 
 			$value_check = isset( $_POST['wps_nonce_name'] ) ? sanitize_text_field( wp_unslash( $_POST['wps_nonce_name'] ) ) : '';
-			wp_verify_nonce( $value_check, 'wps-form-nonce' );
+			if ( ! current_user_can( 'manage_options' ) || ! wp_verify_nonce( $value_check, 'wps-form-nonce' ) ) {
+				return;
+			}
 
 			$wps_mfw_user_id = ! empty( $_POST['wps_member_user'] ) ? sanitize_text_field( wp_unslash( $_POST['wps_member_user'] ) ) : '';
 			$post_id = wp_insert_post(
@@ -3621,7 +3625,11 @@ class Membership_For_Woocommerce_Admin {
 		if ( isset( $_POST['wps-mfwp-send-to-all-members'] ) ) {
 
 			$value_check = isset( $_POST['wps_send_msg_hidden'] ) ? sanitize_text_field( wp_unslash( $_POST['wps_send_msg_hidden'] ) ) : '';
-			wp_verify_nonce( $value_check, 'wps_mfw_send_msg_nonce' );
+
+			// Runs on init for every request, so both checks are needed to keep visitors from mailing all members.
+			if ( ! current_user_can( 'manage_options' ) || ! wp_verify_nonce( $value_check, 'wps_mfw_send_msg_nonce' ) ) {
+				return;
+			}
 			$members = get_posts(
 				array(
 					'post_type' => 'wps_cpt_members',

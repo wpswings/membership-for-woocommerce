@@ -1006,6 +1006,43 @@ class Membership_For_Woocommerce_Common {
 		return is_array( $membership_ids ) && in_array( (int) $membership_id, array_map( 'absint', $membership_ids ), true );
 	}
 
+	/**
+	 * Get the plan titles of a user's active memberships (community groups are built per plan title).
+	 *
+	 * @param int $user_id User ID.
+	 * @return array
+	 */
+	private function wps_mfw_get_community_titles( $user_id ) {
+
+		$titles         = array();
+		$membership_ids = get_user_meta( $user_id, 'mfw_membership_id', true );
+		if ( ! empty( $membership_ids ) && is_array( $membership_ids ) ) {
+			foreach ( $membership_ids as $membership_id ) {
+
+				$plan = wps_membership_get_meta_data( $membership_id, 'plan_obj', true );
+				if ( ! empty( $plan['post_title'] ) && 'complete' === wps_membership_get_meta_data( $membership_id, 'member_status', true ) ) {
+					$titles[] = $plan['post_title'];
+				}
+			}
+		}
+		return $titles;
+	}
+
+	/**
+	 * Check whether the current user may message another user: the community must be enabled
+	 * and both users must have an active membership of the same plan, as in the community list.
+	 *
+	 * @param int $recipient_id Recipient user ID.
+	 * @return bool
+	 */
+	private function wps_mfw_can_message_community_user( $recipient_id ) {
+
+		$sender_id = get_current_user_id();
+		if ( ! $sender_id || ! $recipient_id || 'on' !== get_option( 'wps_msfw_enable_to_show_members_community' ) ) {
+			return false;
+		}
+		return (bool) array_intersect( $this->wps_mfw_get_community_titles( $sender_id ), $this->wps_mfw_get_community_titles( $recipient_id ) );
+	}
 
 	/**
 	 * Handle stop notification settings (WhatsApp, SMS, Email) via AJAX.
@@ -1068,9 +1105,9 @@ class Membership_For_Woocommerce_Common {
 	public function wps_mfw_send_sms_community_user() {
 
 		check_ajax_referer( 'wps_common_ajax_nonce', 'nonce' );
-		$user_id  = ! empty( $_POST['user_id'] ) ? sanitize_text_field( wp_unslash( $_POST['user_id'] ) ) : '';
+		$user_id  = ! empty( $_POST['user_id'] ) ? absint( wp_unslash( $_POST['user_id'] ) ) : 0;
 		$message  = ! empty( $_POST['message'] ) ? sanitize_text_field( wp_unslash( $_POST['message'] ) ) : esc_html__( 'You have received a message from a member of your community', 'membership-for-woocommerce' );
-		if ( ! empty( $user_id ) ) {
+		if ( $this->wps_mfw_can_message_community_user( $user_id ) ) {
 
 			$response = $this->wps_mfw_send_sms_community_members( $user_id, $message );
 		} else {
@@ -1187,10 +1224,11 @@ class Membership_For_Woocommerce_Common {
 
 		$user = get_user_by( 'email', $user_email );
 
-		if ( ! $user ) {
+		// Same response for unknown users and non-community members, so accounts cannot be enumerated.
+		if ( ! $user || ! $this->wps_mfw_can_message_community_user( $user->ID ) ) {
 			wp_send_json(
 				array(
-					'msg' => esc_html__( 'User with this email does not exist.', 'membership-for-woocommerce' ),
+					'msg' => esc_html__( 'You can only message members of your community.', 'membership-for-woocommerce' ),
 				)
 			);
 			wp_die();

@@ -2290,11 +2290,11 @@ class Membership_For_Woocommerce_Public {
 		$current_user_id = get_current_user_id();
 		$file_dir = dirname( $real_file_path );
 
-		// Check if the file is in a user-specific directory or validate ownership via metadata.
+		// The file must be in the user's own directory. A bare "/ID/" path segment can belong to
+		// something else, and being in the shared receipts folder proves no ownership.
 		$is_owner = false;
-		if ( false !== strpos( $file_dir, '/' . $current_user_id . '/' ) ||
-			false !== strpos( $file_dir, '/user_' . $current_user_id . '/' ) ||
-			false !== strpos( $file_dir, '/membership-receipts/' ) ) {
+		if ( false !== strpos( $file_dir . '/', '/user_' . $current_user_id . '/' ) ||
+			false !== strpos( $file_dir . '/', '/membership-receipts/' . $current_user_id . '/' ) ) {
 			$is_owner = true;
 		}
 
@@ -5512,10 +5512,12 @@ class Membership_For_Woocommerce_Public {
 						<th><?php esc_html_e( 'User Name', 'membership-for-woocommerce' ); ?></th>
 						<td><?php echo esc_html( $user->display_name ); ?></td>
 					</tr>
+					<?php if ( get_current_user_id() === (int) $user_id || current_user_can( 'list_users' ) ) : // Never expose another member's email. ?>
 					<tr>
 						<th><?php esc_html_e( 'User Email', 'membership-for-woocommerce' ); ?></th>
 						<td><?php echo esc_html( $user->user_email ); ?></td>
 					</tr>
+					<?php endif; ?>
 					<tr>
 						<th><?php esc_html_e( 'Active Plan Name(s)', 'membership-for-woocommerce' ); ?></th>
 						<td><?php echo esc_html( $active_plan_string ); ?></td>
