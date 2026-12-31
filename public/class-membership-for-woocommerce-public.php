@@ -3057,8 +3057,9 @@ class Membership_For_Woocommerce_Public {
 
 				$plan_obj     = wps_membership_get_meta_data( $member_id, 'plan_obj', true );
 				$member_status = wps_membership_get_meta_data( $member_id, 'member_status', true );
-				$order         = new WC_Order( wps_membership_get_meta_data( $member_id, 'member_order_id', true ) );
-				$order_status = $order->status;
+				// The order may have been deleted: that must not stop the job for the other members.
+				$order         = wc_get_order( wps_membership_get_meta_data( $member_id, 'member_order_id', true ) );
+				$order_status  = $order ? $order->get_status() : '';
 				if ( 'pending' == $member_status ) {
 
 					// Save expiry date in post.
@@ -3144,8 +3145,6 @@ class Membership_For_Woocommerce_Public {
 				$plan_obj      = wps_membership_get_meta_data( $member_id, 'plan_obj', true );
 				$today_date    = gmdate( 'Y-m-d' );
 				$current_date  = time();
-				$order         = new WC_Order( wps_membership_get_meta_data( $member_id, 'member_order_id', true ) );
-				$order_status  = $order->status;
 				$order_id      = wps_membership_get_meta_data( $member_id, 'member_order_id', true );
 				$expiry_mail   = gmdate( 'Y-m-d', strtotime( $expiry_date ) );
 				$expiry        = wps_membership_get_meta_data( $member_id, 'member_expiry', true );
